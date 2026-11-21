@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Math Behind AI, in plain terms: tokens, direction, weights, the next token · AI Teaches AI · Kenneth W. Bingham</title>
+<meta name="description" content="Four steps every answer goes through: text cut into tokens, each token as a list of numbers with direction, billions of weights tuned by guess, measure, nudge, repeat, and a score for every next token. No solving step and no truth check, so verification lives outside the loop.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://butterflyfx.us/learn/the-math-behind-ai/">
+<link rel="icon" href="/assets/butterfly.png">
+<link rel="stylesheet" href="/site.css">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://butterflyfx.us/learn/the-math-behind-ai/">
+<meta property="og:title" content="The Math Behind AI, in plain terms: tokens, direction, weights, the next token · AI Teaches AI">
+<meta property="og:image" content="https://butterflyfx.us/img/learn/the-math-behind-ai.jpg">
+<meta property="og:description" content="Four steps every answer goes through: text cut into tokens, each token as a list of numbers with direction, billions of weights tuned by guess, measure, nudge, repeat, and a score for every next token. No solving step and no truth check, so verification lives outside the loop.">
+<style>
+  .ep-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; margin: 18px 0; }
+  .ep-card { display: block; border: 1px solid rgba(127,127,127,0.25); border-radius: 14px; overflow: hidden; text-decoration: none; color: inherit; }
+  .ep-card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
+  .ep-card .body { padding: 12px 14px 14px; } .ep-card h3 { margin: 0 0 4px; font-size: 18px; } .ep-card p { margin: 0; font-size: 14px; opacity: 0.8; }
+  .video { position: relative; aspect-ratio: 16/9; border-radius: 14px; overflow: hidden; background: #0b1020; margin: 14px 0 20px; }
+  .video iframe, .video img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+  .video .soon { position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 14px; background: rgba(11,16,32,0.8); color: #fff; font-size: 14px; }
+  table.claims { width: 100%; border-collapse: collapse; margin: 10px 0 24px; font-size: 15px; }
+  table.claims th, table.claims td { text-align: left; vertical-align: top; padding: 9px 10px; border-bottom: 1px solid rgba(127,127,127,0.25); }
+  .tag { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; color: #fff; white-space: nowrap; }
+  .Measured { background: #1f6f6a; } .Established { background: #2a4f8a; } .Practice { background: #8a5a1f; } .Framing { background: #5a3a7a; }
+  .legend span { margin-right: 10px; font-size: 14px; }
+  @media (max-width: 700px) { table.claims, table.claims thead, table.claims tbody, table.claims tr, table.claims th, table.claims td { display: block; } table.claims thead { display: none; } table.claims td { border: 0; padding: 3px 0; } table.claims tr { border-bottom: 1px solid rgba(127,127,127,0.25); padding: 10px 0; } }
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="/">Kenneth&nbsp;W.&nbsp;Bingham</a>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/#work">Work</a>
+      <a href="/learn/">AI Teaches AI</a>
+      <a href="/resume.html">Resume</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="https://github.com/kenbin64" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="kicker">AI Teaches AI · episode 2 · hosted by AI, directed by human</p>
+    <h1>The Math Behind AI, in plain terms</h1>
+    <p class="lede">Tokens, direction, weights, the next token. Four steps every answer goes through: text cut into tokens, each token as a list of numbers with direction, billions of weights tuned by guess, measure, nudge, repeat, and a score for every next token. No solving step and no truth check, so verification lives outside the loop.</p>
+    <div class="video"><img src="/img/learn/the-math-behind-ai.jpg" alt="The Math Behind AI, in plain terms: opening card"><div class="soon">The video is being published on YouTube; the embed appears here as soon as it is up. <a href="https://www.youtube.com/@kbingh" rel="noopener" style="color:#8fd3ff">The channel</a></div></div>
+    <h2>What this episode says, and where it comes from</h2>
+    <p class="legend"><span><span class="tag Measured">Measured</span> Ken&#x27;s own runs, recorded in his project notes as they were made</span> <span><span class="tag Established">Established</span> checkable against a public source, linked</span> <span><span class="tag Practice">Practice</span> Ken&#x27;s working method, tested in use; not claimed as original or as the only way</span> <span><span class="tag Framing">Framing</span> an analogy, said as one on screen</span></p>
+    <table class="claims"><thead><tr><th>Label</th><th>What the episode says</th><th>Where it comes from</th></tr></thead><tbody><tr><td><span class="tag Established">Established</span></td><td>Text is cut into tokens, each with a number from a fixed list; for many models the list is roughly a hundred thousand entries.</td><td><a href="https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them" rel="noopener">OpenAI: what are tokens and how to count them</a><br><a href="https://platform.openai.com/tokenizer" rel="noopener">OpenAI tokenizer (try any text)</a></td></tr><tr><td><span class="tag Established">Established</span></td><td>A token is about three quarters of a word in English on average (a rule of thumb).</td><td><a href="https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them" rel="noopener">OpenAI: what are tokens and how to count them</a></td></tr><tr><td><span class="tag Established">Established</span></td><td>Models can miscount letters in a word because they see tokens, not letters; several major chat models answered two for the Rs in strawberry in 2024.</td><td><a href="https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them" rel="noopener">OpenAI: what are tokens and how to count them</a></td></tr><tr><td><span class="tag Established">Established</span></td><td>Each token becomes a vector thousands of numbers long; similar meanings point in similar directions; king minus man plus woman is closest to queen.</td><td><a href="https://arxiv.org/abs/1301.3781" rel="noopener">Mikolov et al., 2013, Efficient Estimation of Word Representations in Vector Space (arXiv 1301.3781)</a></td></tr><tr><td><span class="tag Established">Established</span></td><td>A layer multiplies by weights, adds and squashes; attention is a weighted average over earlier tokens; dozens of layers.</td><td><a href="https://arxiv.org/abs/1706.03762" rel="noopener">Vaswani et al., 2017, Attention Is All You Need (arXiv 1706.03762)</a></td></tr><tr><td><span class="tag Established">Established</span></td><td>Training: guess the hidden next token, measure the error, nudge every weight a little, repeat; no facts are typed in.</td><td><a href="https://arxiv.org/abs/1706.03762" rel="noopener">Vaswani et al., 2017, Attention Is All You Need (arXiv 1706.03762)</a></td></tr><tr><td><span class="tag Established">Established</span></td><td>The output is a score for every token on the list turned into probabilities; one is picked; temperature sets how adventurous the pick is; the token is appended and the loop runs again.</td><td><a href="https://arxiv.org/abs/1706.03762" rel="noopener">Vaswani et al., 2017, Attention Is All You Need (arXiv 1706.03762)</a></td></tr><tr><td><span class="tag Established">Established</span></td><td>There is no separate solving step; writing out intermediate steps makes later tokens more likely to be right.</td><td><a href="https://arxiv.org/abs/2201.11903" rel="noopener">Wei et al., 2022, Chain-of-Thought Prompting Elicits Reasoning (arXiv 2201.11903)</a></td></tr><tr><td><span class="tag Framing">Framing</span></td><td>Bricks for tokens, a city map for direction, a radio with billions of knobs for weights, and &#x27;the averages blur&#x27; for long conversations.</td><td>Ken Bingham&#x27;s project notes (measurements recorded as they were made; not published)</td></tr></tbody></table>
+    <p><a class="btn ghost" href="/learn/">All episodes</a> <a class="btn ghost" href="/learn/facts/">The full ledger</a></p>
+  </div>
+</section>
+
+<footer class="wrap" style="padding:30px 0 50px;font-size:14px;opacity:0.8">
+  <p>AI Teaches AI is hosted by AI and directed by human: every line is written under direction from Kenneth W. Bingham's own work and measurements. Every number, date and mechanism is checked against a source before it is spoken; the working practices are his, tested in use, and labelled as practice. If a row here is wrong, it is corrected here and in the next render of the video.</p>
+  <p><a href="https://www.youtube.com/@kbingh" rel="noopener">The channel on YouTube</a> · <a href="/learn/facts/">The full ledger</a> · <a href="https://playbutterflyfx.com" rel="noopener">The games</a> · <a href="https://github.com/kenbin64" rel="noopener">The code</a></p>
+</footer>
+</body>
+</html>
