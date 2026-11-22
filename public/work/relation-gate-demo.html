@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relation Gate demo · check an AI answer with rules a person can read · Kenneth W. Bingham</title>
+<meta name="description" content="Try the relation gate in your browser: a page of rules, an AI's answer, and a verdict with every fact shown. Runs entirely in the page; nothing is sent anywhere.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://butterflyfx.us/work/relation-gate-demo.html">
+<link rel="icon" href="/assets/butterfly.png">
+<link rel="stylesheet" href="/site.css">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://butterflyfx.us/work/relation-gate-demo.html">
+<meta property="og:title" content="Relation Gate demo">
+<meta property="og:description" content="Rules a person can read, a check that cannot guess, a verdict with every fact shown. Runs in your browser.">
+<style>
+  .rg { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 1rem; margin: 1.4rem 0; }
+  @media (max-width: 960px) { .rg { grid-template-columns: 1fr; } }
+  .rg section { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; display: flex; flex-direction: column; gap: .6rem; min-height: 0; }
+  .rg h2 { margin: 0; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .rg textarea, .rg select { width: 100%; font: .86rem/1.5 var(--mono); background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: .6rem; }
+  .rg textarea { resize: vertical; }
+  #program { min-height: 420px; flex: 1; }
+  #input { min-height: 80px; } #answer { min-height: 110px; }
+  .rg .row { display: flex; gap: .5rem; flex-wrap: wrap; }
+  .rg button { font: inherit; padding: .45rem .9rem; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--text); cursor: pointer; }
+  .rg button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  .verdict { font-size: 1.8rem; font-weight: 700; padding: .8rem; border-radius: 10px; text-align: center; border: 1px solid var(--border); }
+  .verdict.pass { color: #15a36b; border-color: #15a36b; } .verdict.no { color: #d6384b; border-color: #d6384b; } .verdict.wait { color: var(--muted); }
+  .facts { display: flex; flex-direction: column; gap: .35rem; }
+  .fact { display: flex; justify-content: space-between; padding: .45rem .6rem; border-radius: 8px; background: var(--surface-2); border-left: 4px solid var(--border); font: .86rem var(--mono); }
+  .fact.on { border-left-color: #15a36b; } .fact.off { border-left-color: #d6384b; }
+  .meta { color: var(--muted); font-size: .88rem; }
+  .tally { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; text-align: center; }
+  .tally div { background: var(--surface-2); border-radius: 8px; padding: .5rem .2rem; } .tally b { display: block; font-size: 1.3rem; } .tally span { font-size: .78rem; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="/">Kenneth&nbsp;W.&nbsp;Bingham</a>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/#work">Work</a>
+      <a href="/resume.html">Resume</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="https://github.com/kenbin64" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="kicker">live demo · runs in your browser · nothing is sent anywhere</p>
+    <h1>Check an AI's answer with rules a person can read.</h1>
+    <p class="lede">
+      On the left, the rules: a page a reviewer can approve. In the middle, a task and an answer, the kind an AI
+      gives. On the right, the verdict, with every fact shown as 1 or 0. The gate never sees the right answer;
+      it sees the input and the answer, and it cannot guess. Edit the rules and check again.
+    </p>
+    <div class="btn-row">
+      <a class="btn ghost" href="/work/relation-gate.html">Read the case study and the numbers</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="rg">
+      <section>
+        <h2>1. The rules (edit them)</h2>
+        <textarea id="program" spellcheck="false"></textarea>
+        <div class="meta">A gate is a truth table over facts: a regular expression, a JSON shape, "every number occurs in the input", "every date occurs in the input, however it was written". <code>pass</code> is arithmetic over 0 and 1, so <code>*</code> is AND. <code>after 3: stop</code> caps the tries.</div>
+      </section>
+      <section>
+        <h2>2. The task and the answer</h2>
+        <select id="task"></select>
+        <div class="meta">The input the AI was given</div>
+        <textarea id="input" spellcheck="false"></textarea>
+        <div class="meta">The AI's answer (paste one, or use a helper)</div>
+        <textarea id="answer" spellcheck="false" placeholder='{"date": "2026-03-14", "amount": 1284.5}'></textarea>
+        <div class="row">
+          <button id="good">Paste a correct answer</button>
+          <button id="chatty">Paste a chatty one</button>
+          <button id="wrong">Paste a made-up number</button>
+          <button id="check" class="primary">Check it</button>
+        </div>
+        <div class="meta">To gate a live local model (ask, check, retry up to three times) run the demo on your own PC from the source; a web page cannot reach a model on your machine.</div>
+      </section>
+      <section>
+        <h2>3. The verdict</h2>
+        <div id="verdict" class="verdict wait">waiting</div>
+        <div id="facts" class="facts"></div>
+        <div class="meta" id="vmeta"></div>
+        <h2 style="margin-top:.6rem">This session</h2>
+        <div class="tally">
+          <div><b id="t-pass">0</b><span>passed</span></div>
+          <div><b id="t-refuse">0</b><span>refused</span></div>
+          <div><b id="t-tokens">0</b><span>answer tokens read</span></div>
+        </div>
+        <div class="meta">A refusal is "no answer", never a guess handed on.</div>
+      </section>
+    </div>
+    <p class="small">The same gate, run as the checker inside an agent pipeline on a 3B local model, cut wrong answers from 68 to 4 percent at a quarter of the tokens. On a 7B model the wrong-answer cut held and the token saving did not. <a href="/work/relation-gate.html#proof">Both results, with the bars that were written before the runs.</a></p>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <p><a href="/">Home</a> &middot; <a href="/work/relation-gate.html">Case study</a> &middot; <a href="/contact.html">Contact</a></p>
+  </div>
+</footer>
+
+<script src="/work/relation-gate.js"></script>
+<script src="/work/relation-gate-tasks.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const tasks = Object.fromEntries(RG_TASKS.map(t => [t.id, t]));
+let tally = { pass: 0, refuse: 0, tokens: 0 }, serial = 0;
+$('program').value = RG_PROGRAM;
+for (const t of RG_TASKS) { const o = document.createElement('option'); o.value = t.id; o.textContent = `${t.kind}: ${t.input.slice(0, 64).replace(/\n/g, ' ')}`; $('task').appendChild(o); }
+function pick() { const t = tasks[$('task').value]; $('input').value = t.input; $('answer').value = ''; show(null); }
+function show(r) {
+  const v = $('verdict'), f = $('facts'); f.innerHTML = '';
+  if (!r) { v.className = 'verdict wait'; v.textContent = 'waiting'; $('vmeta').textContent = ''; return; }
+  if (r.error) { v.className = 'verdict no'; v.textContent = 'rules error'; $('vmeta').textContent = r.error; return; }
+  if (r.refuse) { v.className = 'verdict no'; v.textContent = 'refuse'; $('vmeta').textContent = r.refuse; return; }
+  v.className = 'verdict ' + (r.pass ? 'pass' : 'no'); v.textContent = r.pass ? 'pass' : 'refuse';
+  for (const [name, val] of Object.entries(r.facts)) { const d = document.createElement('div'); d.className = 'fact ' + (val ? 'on' : 'off'); d.innerHTML = `<span>${name}</span><span>${val}</span>`; f.appendChild(d); }
+  $('vmeta').textContent = `the answer is about ${r.tokens} tokens; ${r.tries ? r.tries + ' failed ' + (r.tries > 1 ? 'tries' : 'try') + ' on this task' : 'passed first time'}`;
+}
+function check() {
+  const t = tasks[$('task').value];
+  let r;
+  try { r = RelationGate.check($('program').value, t.kind, $('answer').value, $('input').value, { key: t.id + '|' + serial }); }
+  catch (e) { r = { error: e.message }; }
+  show(r);
+  if (!r.error) { if (r.pass) { tally.pass++; serial++; } else tally.refuse++; tally.tokens += r.tokens || 0; }
+  $('t-pass').textContent = tally.pass; $('t-refuse').textContent = tally.refuse; $('t-tokens').textContent = tally.tokens;
+}
+function madeUp(good, kind) {
+  if (kind === 'classify') return good === 'positive' ? 'negative' : 'positive';
+  if (kind === 'calculate') return String(Number(good) + 100);
+  const o = JSON.parse(good);
+  if (kind === 'extract') { o.amount = Math.round(o.amount * 10 + 1) / 10 + 500; return JSON.stringify(o); }
+  o.tags = [...o.tags, 'framing']; return JSON.stringify(o);
+}
+$('task').onchange = pick;
+$('good').onclick = () => { $('answer').value = tasks[$('task').value].good; };
+$('chatty').onclick = () => { $('answer').value = "Here's the result you asked for:\n\n" + tasks[$('task').value].good; };
+$('wrong').onclick = () => { const t = tasks[$('task').value]; $('answer').value = madeUp(t.good, t.kind); };
+$('check').onclick = check;
+$('task').value = 'extract-4'; pick();
+</script>
+</body>
+</html>

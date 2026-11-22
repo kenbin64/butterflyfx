@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relation Gate · replace the AI checker with rules a person can read · Kenneth W. Bingham</title>
+<meta name="description" content="A small language for checking AI answers: every line a relation, logic as arithmetic, a refusal instead of a guess. As the checker in an agent pipeline on a 3B local model it cut wrong answers from 68 to 4 percent at a quarter of the tokens. Bars written before the runs; the 7B result reported as it is.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://butterflyfx.us/work/relation-gate.html">
+<link rel="icon" href="/assets/butterfly.png">
+<link rel="stylesheet" href="/site.css">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://butterflyfx.us/work/relation-gate.html">
+<meta property="og:title" content="Relation Gate · rules a person can read, a check that cannot guess">
+<meta property="og:description" content="Replacing the AI checker in an agent pipeline with a page of rules cut wrong answers from 68 to 4 percent on a 3B model. Measured, with the bars set first.">
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="/">Kenneth&nbsp;W.&nbsp;Bingham</a>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/#work">Work</a>
+      <a href="/resume.html">Resume</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="https://github.com/kenbin64" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="kicker">case study · Python · a small language · local models · measured, bars first</p>
+    <h1>Do not trust the answer. Gate it, with rules a person can read.</h1>
+    <p class="lede">
+      <b>Relation Gate</b> is a small language for checking what an AI produces. Every line is a relation, logic
+      is arithmetic over 0 and 1, and the edges are values: a division by zero is a refusal, an ambiguous answer is
+      a fork that a person decides, and no loop runs past its cap. Put in place of the "model checks the model"
+      step in an agent pipeline, on a 3B local model, it cut wrong answers from 68 to 4 percent at a quarter of
+      the tokens. It is the sibling of TestThisPuppy: that one says do not read the code, test it; this one says
+      do not trust the answer, gate it.
+    </p>
+    <div class="btn-row">
+      <a class="btn" href="/work/relation-gate-demo.html">Try it in your browser</a>
+      <a class="btn ghost" href="#proof">The numbers and the bars</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>The problem</h2>
+    <p>
+      The common agent pipeline has a model answer a task, a second call to the same model check the answer, and a
+      retry on a no. The checker sounds the same whether it is right or wrong, it costs as much as the answer, and
+      when it is wrong the same way as the worker, nothing catches either. On a small local model, the kind a team
+      runs for privacy or cost, that step let through 68 percent wrong answers in my benchmark while spending
+      most of the tokens.
+    </p>
+
+    <h2>Why it is hard</h2>
+    <ul>
+      <li><b>A checker that can guess is not a checker.</b> Asking a model "is this correct" produces a confident
+          word, not a verification.</li>
+      <li><b>Hand-written checks become code nobody reviews.</b> A page of regular expressions in a script is not
+          something a product owner approves.</li>
+      <li><b>No answer is a valid answer.</b> Most pipelines cannot say "I do not know"; they hand over the last
+          attempt as if it had been checked.</li>
+      <li><b>The cost has to be counted in the AI's own unit.</b> A check that saves nothing per correct answer is
+          not worth having, whatever it catches.</li>
+    </ul>
+
+    <h2>What it does</h2>
+    <ul>
+      <li><b>Every line is a relation, never an assignment.</b> <code>a = w * h</code> binds three names, and a block
+          holding it can be asked for any one of them: forward or backward, the direction is chosen when you ask.</li>
+      <li><b>Logic is arithmetic over 0 and 1.</b> A gate is a truth table of facts: a regular expression, a JSON
+          shape, "every number in the answer occurs in the input", "every date occurs in the input, however it was
+          written". <code>pass = shape * fields * sourced</code> is AND, and it reads as a sentence.</li>
+      <li><b>The edges are values, not errors.</b> Division by zero gives <code>refuse</code>; inverting a square gives
+          <code>fork {3, -3}</code>, which only a <code>decide</code> can turn into a value; <code>after 3: stop</code> and
+          <code>within 60 tokens: stop</code> cap every loop.</li>
+      <li><b>Every rule carries its label and its source</b>, or it does not parse. The fact ledger is generated from
+          the program, not written beside it.</li>
+      <li><b>The token is the unit of account.</b> Every check reports the tokens it read and the running total; the
+          measure of the whole stack, tokens per correct answer, is a relation like any other and reads backward: a
+          budget gives the number of answers it buys.</li>
+      <li><b>A gate server</b> answers over pipes so a pipeline in any language can call it hundreds of times with no
+          model call; <b>a browser demo</b> runs the same gate in the page with nothing sent anywhere.</li>
+    </ul>
+
+    <h2 id="proof">The proof</h2>
+    <p>
+      Same model, same tasks, same prompts, same retry wording. Design B is the common pipeline, a model checking a
+      model. Design R is identical except the checker is a page of gate rules, and after three refusals it gives no
+      answer instead of handing over the last try. Forty held-out tasks (classify, extract, calculate, format), three
+      seeds. The pass bars were written into the plan before the run.
+    </p>
+    <ul>
+      <li><b>llama3.2:3b, held-out:</b> the model-checks-model pipeline was right 31.7 percent, wrong 68.3 percent,
+          at 2,749 tokens per correct answer. With the gate: right 49.2 percent, wrong 4.2 percent, no answer 46.7
+          percent, at 607 tokens per correct answer. Fewer wrong, more right, 4.5 times fewer tokens, against a bar
+          of 2. <b>Pass.</b></li>
+      <li><b>qwen2.5-coder:7b, held-out:</b> the pipeline was right 68.3 percent, wrong 31.7 percent, at 520 tokens;
+          the gate was right 55.8 percent, wrong 11.7 percent, no answer 32.5 percent, at 468 tokens. Fewer wrong
+          again, but fewer right and only 1.1 times fewer tokens. <b>Bar not met.</b> Two reasons, read from the
+          rows: the stronger model's self-check says yes almost every time, so there was little cost to remove; and
+          a bug in my gate refused correct answers whose input wrote the month as a word. The bug is fixed and the
+          rerun is reported beside this result, not instead of it.</li>
+      <li><b>What the gate let through, on both models,</b> was exactly what a shape-and-source check cannot see:
+          sentiment misjudged, arithmetic wrong in the right shape, a capitalised title. Judgment and computation,
+          which belong to a person or to a relation that computes.</li>
+      <li><b>What it refused</b> was mostly a correct JSON object wrapped in "Here's the output:", which the grader
+          would also have failed and which the pipeline passed as checked.</li>
+      <li><b>The full answerer library</b> that does the exact work in software and makes the model fill a shape was
+          run beside both: 97.5 percent right at 107 tokens on the 3B. The gate is one part of that design, now
+          written in a language anyone can read; it is not the whole of it.</li>
+      <li><b>The language's own tests:</b> 41 checks, and a mutation run that plants one bug at a time: 137 planted,
+          126 caught, the eleven survivors audited by hand as equivalent or unreachable. The first mutation run
+          found two real bugs and one bug in the mutation tool itself (a stale bytecode cache), all fixed.</li>
+      <li><b>Five classic problems</b> solved the same way, each with a specification as relations, a deterministic
+          gate and a solver in levels: Towers of Hanoi to a million moves, the travelling salesman exact to sixteen
+          cities, the dining philosophers model-checked across every reachable state, a Rubik's cube (eight-move
+          scrambles optimally, full scrambles by the established two-phase solver with our gate checking it), and
+          an Enigma message cracked without its key in 26 seconds. Every one runs at its textbook complexity; none
+          claims to be faster.</li>
+    </ul>
+
+    <h2>Technologies and skills</h2>
+    <ul>
+      <li><b>Python 3</b>, one small interpreter, <b>sympy</b> for reading a relation backward (several roots is a
+          fork, division by zero is a refusal, both for free).</li>
+      <li><b>A deterministic mutation runner</b> written for the purpose, because the Java harness had no Python
+          engine and the usual tool does not run natively on Windows.</li>
+      <li><b>Ollama</b> with llama3.2:3b and qwen2.5-coder:7b, local; <b>Node</b> for the benchmark runner; the
+          gate served over stdin and stdout so any language can call it.</li>
+      <li><b>Vanilla JavaScript</b> for the browser demo: the gate half of the language, ported and tested for parity
+          against the Python version on the same cases.</li>
+      <li><b>AI-assisted engineering.</b> I set the design, the rules, the bars and every check; the AI wrote and
+          tested the code under my direction, one step at a time, and told me when a bar was not met.</li>
+    </ul>
+
+    <h2 id="how-it-was-built">How it was built: one day, from my prompts</h2>
+    <p>
+      Built on 21 November 2026 in one directed session. The order below is the order I gave it. Everything on this
+      page was run before it was written down.
+    </p>
+    <ol>
+      <li>"We want a programming language for AI that can be pure mathematics but contains logic. A truth table, a
+          circuit, a deterministic graph, a decision tree, and regex can be used to quickly search."</li>
+      <li>"Plus you have all the mathematical operators and algebra."</li>
+      <li>"It should be very stable."</li>
+      <li>"I would like to see something written that actually does some kind of computation, something normally
+          complex, where it goes through like butter."</li>
+      <li>"Then use TestThisPuppy to check, because it's not human readable."</li>
+      <li>"Since we are dealing with AI and AI uses tokens, the token is the unit. Using AI's own unit as a basis for
+          the program."</li>
+      <li>"Your verdict." Then: "OK, let's do it." (The benchmark, with the bars written first.)</li>
+      <li>"Solve the travelling salesman, dining philosophers, towers of Hanoi, Rubik's cube, and crack the Enigma
+          code with the algorithm used with this new way of coding." Then: "Report with results and big-O of each,
+          whether it matches what is already established, and whether that should have been possible on a simple
+          laptop."</li>
+      <li>"The question really is not speed, it is AI reliability with using a native AI language as opposed to a
+          traditional programming language. And less tokens." (A second experiment, running as this page goes up.)</li>
+      <li>"Is this a product?" Then: "OK, let's make something I can demonstrate." Then: "Put it in the same thing
+          as TestThisPuppy on butterflyfx.us."</li>
+    </ol>
+
+    <h2>What it does not claim</h2>
+    <ul>
+      <li>It is the checker's language and the specification's language, not a language for a model to write
+          programs in; models are fluent in the languages they were trained on.</li>
+      <li>The token saving is a small-model result. On the 7B model it shrank to a tenth; the wrong-answer cut is
+          what held on both.</li>
+      <li>One machine, two models, tasks written by the same person who wrote the gate; the held-out set is the
+          guard, and a benchmark written by someone else is the next step.</li>
+      <li>No speed claim anywhere. The five classic problems run at their established complexity.</li>
+    </ul>
+
+    <div class="metrics">
+      <div class="metric"><span class="n">68 &rarr; 4%</span><span class="l">wrong answers, 3B model, held-out</span></div>
+      <div class="metric"><span class="n">4.5&times;</span><span class="l">fewer tokens per correct answer (bar: 2)</span></div>
+      <div class="metric"><span class="n">126/137</span><span class="l">planted bugs caught by the tests</span></div>
+      <div class="metric"><span class="n">1</span><span class="l">bar not met, reported as it is</span></div>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <p>
+      <a href="/">Home</a> &middot;
+      <a href="/work/relation-gate-demo.html">Demo</a> &middot;
+      <a href="/contact.html">Contact</a>
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
