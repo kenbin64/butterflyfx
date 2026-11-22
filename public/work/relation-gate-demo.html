@@ -129,7 +129,11 @@ function show(r) {
   if (r.refuse) { v.className = 'verdict no'; v.textContent = 'refuse'; $('vmeta').textContent = r.refuse; return; }
   v.className = 'verdict ' + (r.pass ? 'pass' : 'no'); v.textContent = r.pass ? 'pass' : 'refuse';
   for (const [name, val] of Object.entries(r.facts)) { const d = document.createElement('div'); d.className = 'fact ' + (val ? 'on' : 'off'); d.innerHTML = `<span>${name}</span><span>${val}</span>`; f.appendChild(d); }
-  $('vmeta').textContent = `the answer is about ${r.tokens} tokens; ${r.tries ? r.tries + ' failed ' + (r.tries > 1 ? 'tries' : 'try') + ' on this task' : 'passed first time'}`;
+  let note = `the answer is about ${r.tokens} tokens; ${r.pass ? 'passed' : 'refused'}`;
+  if (r.facts.when === 0 && r.facts.sourced === 0) note += '. The date and the numbers in the answer are not in the input above: is this answer for the task selected?';
+  else if (r.facts.sourced === 0) note += '. A number in the answer is not in the input above';
+  else if (r.facts.shape === 0) note += '. The answer is not one JSON object on its own';
+  $('vmeta').textContent = note;
 }
 function check() {
   const t = tasks[$('task').value];
