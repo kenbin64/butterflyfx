@@ -129,6 +129,13 @@
           the model cites the label as its source instead of the figure's own words; the values were right, the
           citation was lazy, and a value whose stated source does not contain it is not a sourced value. The
           "fewer tokens than prose" bar is the one still not met.</li>
+      <li><b>The directive, handed to the model with nothing forcing its output:</b> seven rules in front of the
+          task, the model free to write anything. The 7B coding model held the form unaided 97.5 percent of the time
+          and was right 87.5 percent with 1.7 percent wrong, against 69 right and 31 wrong answering plainly; the
+          two wrong answers were sentiment calls, which no source check can see. A seven-line version of the
+          directive bought 84.2 percent right at 39 percent of the token cost, and is the one to ship. The 3B model
+          could not use a directive at all and needs the form forced by the server. Bars and tables:
+          RESULTS-DIRECTIVE.md in the benchmark folder.</li>
       <li><b>Writing dense does not save tokens.</b> The same relations in a terse form (each field a two-element
           array) against the readable form: 42 percent fewer characters and no fewer output tokens, 44 against about
           42 on the 7B, with slightly more wrong answers. Short for a person is not short for the model; brackets and
