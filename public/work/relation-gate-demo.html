@@ -134,10 +134,11 @@ function show(r) {
 function check() {
   const t = tasks[$('task').value];
   let r;
-  try { r = RelationGate.check($('program').value, t.kind, $('answer').value, $('input').value, { key: t.id + '|' + serial }); }
+  // every click is a fresh try: the cap (after 3: stop) is for a retry loop, not for a person pressing Check
+  try { r = RelationGate.check($('program').value, t.kind, $('answer').value, $('input').value, { key: t.id + '|' + (serial++) }); }
   catch (e) { r = { error: e.message }; }
   show(r);
-  if (!r.error) { if (r.pass) { tally.pass++; serial++; } else tally.refuse++; tally.tokens += r.tokens || 0; }
+  if (!r.error) { if (r.pass) tally.pass++; else tally.refuse++; tally.tokens += r.tokens || 0; }
   $('t-pass').textContent = tally.pass; $('t-refuse').textContent = tally.refuse; $('t-tokens').textContent = tally.tokens;
 }
 function madeUp(good, kind) {
