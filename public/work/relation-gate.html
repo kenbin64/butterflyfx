@@ -129,6 +129,12 @@
           the model cites the label as its source instead of the figure's own words; the values were right, the
           citation was lazy, and a value whose stated source does not contain it is not a sourced value. The
           "fewer tokens than prose" bar is the one still not met.</li>
+      <li><b>Writing dense does not save tokens.</b> The same relations in a terse form (each field a two-element
+          array) against the readable form: 42 percent fewer characters and no fewer output tokens, 44 against about
+          42 on the 7B, with slightly more wrong answers. Short for a person is not short for the model; brackets and
+          quotes are tokens too, and the values and sources cost the same in any spelling. A renderer that blooms the
+          terse form into readable lines and folds it back exactly was built and tested on 2,000 cases, and it has
+          nothing to save. The token saving has to come from saying fewer facts, not spelling them shorter.</li>
       <li><b>What the gate let through, on both models,</b> was exactly what a shape-and-source check cannot see:
           sentiment misjudged, arithmetic wrong in the right shape, a capitalised title. Judgment and computation,
           which belong to a person or to a relation that computes.</li>
