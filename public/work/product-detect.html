@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The cube as an instrument · read a hidden rule off the shape of data · Kenneth W. Bingham</title>
+<meta name="description" content="Paste three columns and watch the page look at them through the faces of a cube: the top view fills, the side views are bow ties, and where the bow tie pinches is the hidden offset. The rule is read off the shape, cross-checked by a fit, and only the residual is left to store. Runs in your browser.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://butterflyfx.us/work/product-detect.html">
+<link rel="icon" href="/assets/butterfly.png">
+<link rel="stylesheet" href="/site.css">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://butterflyfx.us/work/product-detect.html">
+<meta property="og:title" content="The cube as an instrument">
+<meta property="og:description" content="Read a hidden rule off the shape of three columns. The pinch of the bow tie is the offset. Runs in your browser.">
+<style>
+  .pd { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin: 1.2rem 0; }
+  @media (max-width: 900px) { .pd { grid-template-columns: 1fr; } }
+  .pd section { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; display: flex; flex-direction: column; gap: .5rem; }
+  .pd h2 { margin: 0; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  canvas { width: 100%; height: auto; background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; }
+  .meta { color: var(--muted); font-size: .88rem; }
+  .big { font-size: 1.15rem; font-weight: 600; }
+  .ok { color: #15a36b; } .no { color: #d6384b; }
+  textarea, select { width: 100%; font: .84rem/1.4 var(--mono); background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: .5rem; }
+  textarea { min-height: 120px; resize: vertical; }
+  .row { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
+  button { font: inherit; padding: .45rem .9rem; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--text); cursor: pointer; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  input[type=range] { width: 100%; }
+  .num { font-family: var(--mono); font-size: .9rem; }
+  table.r { border-collapse: collapse; font-size: .9rem; width: 100%; } table.r td { padding: .25rem .4rem; border-bottom: 1px solid var(--border); } table.r td:last-child { font-family: var(--mono); text-align: right; }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="/">Kenneth&nbsp;W.&nbsp;Bingham</a>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/#work">Work</a>
+      <a href="/resume.html">Resume</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="https://github.com/kenbin64" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="kicker">live demo · runs in your browser · nothing is sent anywhere</p>
+    <h1>The cube as an instrument: read the rule off the shape.</h1>
+    <p class="lede">
+      Put three columns of numbers in and the page looks at them the way you would look at a saddle inside a cube,
+      through each face. Through the top the points fill the square. Through either side they make a bow tie, and
+      the bow tie pinches at exactly one place. That pinch is a hidden offset in the data, and its height is a
+      hidden constant: numbers read off the shape, not fitted to it. A least-squares fit runs beside the reading
+      as the cross-check, the rule is written out, and what is left over, the residual, is measured, because the
+      residual's size is the honest answer to "was there a rule in this data at all."
+    </p>
+    <div class="btn-row">
+      <a class="btn ghost" href="/work/relation-gate.html">The case study this belongs to</a>
+      <a class="btn ghost" href="https://github.com/kenbin64/relation-gate" rel="noopener">Source on GitHub</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>First, the saddle itself: tilt it and watch the hole move</h2>
+    <p class="meta">This is z = xy in a cube, with no data at all. Through the top (left) the whole face is occupied. Through the side (right) it is a bow tie pinched at the centre. Tilt the saddle and the pinch slides to the tangent of the tilt; at 45 degrees it reaches the edge and leaves the cube.</p>
+    <div class="pd">
+      <section><h2>Through the top</h2><canvas id="sTop" width="360" height="360"></canvas></section>
+      <section><h2>Through the side</h2><canvas id="sSide" width="360" height="360"></canvas><div class="meta num" id="sMeta"></div></section>
+      <section><h2>Tilt</h2><input id="tilt" type="range" min="0" max="60" value="0" step="1"><div class="meta">Tilt <span class="num" id="tiltVal">0</span> degrees about the horizontal axis. The hole should sit at tan(tilt) = <span class="num" id="tanVal">0.00</span> of the way up the face.</div></section>
+    </div>
+
+    <h2>Now data: three columns, and the same three views</h2>
+    <div class="pd">
+      <section>
+        <h2>1. The columns</h2>
+        <select id="sample">
+          <option value="exact">an exact product with hidden offsets: z = (x − 1.5)(y + 2) + 3</option>
+          <option value="noisy">the same with noise added</option>
+          <option value="price">net = saving × uses − price (the benchmark's own rows)</option>
+          <option value="sum">not a product: z = x + y</option>
+          <option value="square">not a product: z = x²</option>
+        </select>
+        <div class="meta">Or paste your own: three numbers per line, x y z, separated by commas, spaces or tabs (a fourth column w is allowed, and the rule may then add it).</div>
+        <textarea id="data" spellcheck="false"></textarea>
+        <div class="row"><button id="run" class="primary">Read the shape</button></div>
+      </section>
+      <section>
+        <h2>2. The views</h2>
+        <canvas id="vTop" width="360" height="200"></canvas>
+        <canvas id="vX" width="360" height="200"></canvas>
+        <canvas id="vY" width="360" height="200"></canvas>
+        <div class="meta">Top: x across, y up. Side views: the bow ties, with the two edges the page fitted and a mark at their crossing, the pinch.</div>
+      </section>
+      <section>
+        <h2>3. What the shape says</h2>
+        <div id="verdict" class="big">waiting</div>
+        <table class="r" id="results"></table>
+        <div class="meta" id="note"></div>
+      </section>
+    </div>
+    <p class="small">The method and its bars, set before it was run: four bars, two met and two not, and both misses say something exact. The reading off the shape is typically within 2 percent and goes wrong when the pinch sits at the edge of the range, where the fit takes over; a real column that is a product minus a price is correctly refused as a product until the price is given. <a href="https://github.com/kenbin64/relation-gate/blob/main/benchmark/RESULTS-PRODUCT.md" rel="noopener">The results file.</a></p>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap"><p><a href="/">Home</a> &middot; <a href="/work/relation-gate.html">Case study</a> &middot; <a href="https://github.com/kenbin64/relation-gate" rel="noopener">Source</a> &middot; <a href="/contact.html">Contact</a></p></div>
+</footer>
+
+<script src="/work/product-detect.js"></script>
+<script src="/work/relation-gate-tasks.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const INK = getComputedStyle(document.documentElement).getPropertyValue('--text').trim() || '#222';
+const MUTED = getComputedStyle(document.documentElement).getPropertyValue('--muted').trim() || '#888';
+const ACCENT = '#2dd4bf', RED = '#d6384b', EDGE = '#6ea8ff';
+
+// ---- the saddle: top and side views under tilt
+function saddleViews(tiltDeg) {
+  const t = tiltDeg * Math.PI / 180, c = Math.cos(t), s = Math.sin(t), pts = [];
+  for (let i = 0; i <= 60; i++) for (let j = 0; j <= 60; j++) {
+    const x = -1 + 2 * i / 60, y = -1 + 2 * j / 60, z = x * y;
+    pts.push([x * c + z * s, y, -x * s + z * c]);          // tilt about the y axis
+  }
+  return pts;
+}
+function drawSaddle() {
+  const tilt = +$('tilt').value; $('tiltVal').textContent = tilt; $('tanVal').textContent = tilt < 45 ? Math.tan(tilt * Math.PI / 180).toFixed(2) : 'past the edge';
+  const pts = saddleViews(tilt);
+  scatter($('sTop'), pts.map(p => [p[0], p[1]]), [-1.2, 1.2], [-1.2, 1.2], null, 'x', 'y');
+  scatter($('sSide'), pts.map(p => [p[1], p[2]]), [-1.2, 1.2], [-1.4, 1.4], tilt < 45 ? [Math.tan(tilt * Math.PI / 180), 0] : null, 'y', 'height');
+  const side = pts.map(p => [p[1], p[2]]); let narrowest = null;
+  for (let b = 0; b < 24; b++) { const lo = -1 + 2 * b / 24, hi = lo + 2 / 24; const band = side.filter(p => p[0] >= lo && p[0] < hi).map(p => p[1]); if (band.length) { const w = Math.max(...band) - Math.min(...band); if (!narrowest || w < narrowest[1]) narrowest = [(lo + hi) / 2, w]; } }
+  $('sMeta').textContent = narrowest ? `measured: the narrowest band is at ${narrowest[0].toFixed(2)}, width ${narrowest[1].toFixed(2)}` : '';
+}
+function scatter(cv, pts, xr, yr, mark, xl, yl, edges) {
+  const g = cv.getContext('2d'), W = cv.width, H = cv.height; g.clearRect(0, 0, W, H);
+  const X = v => 30 + (v - xr[0]) / (xr[1] - xr[0]) * (W - 40), Y = v => H - 24 - (v - yr[0]) / (yr[1] - yr[0]) * (H - 34);
+  g.strokeStyle = MUTED; g.lineWidth = 1; g.beginPath(); g.moveTo(30, 10); g.lineTo(30, H - 24); g.lineTo(W - 10, H - 24); g.stroke();
+  g.fillStyle = MUTED; g.font = '11px system-ui'; g.fillText(xl, W - 10 - g.measureText(xl).width, H - 8); g.fillText(yl, 4, 14);
+  g.fillStyle = ACCENT; for (const [x, y] of pts) g.fillRect(X(x) - 1, Y(y) - 1, 2, 2);
+  if (edges) { g.strokeStyle = EDGE; g.lineWidth = 1.5; for (const [m, b] of edges) { g.beginPath(); g.moveTo(X(xr[0]), Y(m * xr[0] + b)); g.lineTo(X(xr[1]), Y(m * xr[1] + b)); g.stroke(); } }
+  if (mark) { g.strokeStyle = RED; g.lineWidth = 2; g.beginPath(); g.moveTo(X(mark[0]) - 8, Y(mark[1])); g.lineTo(X(mark[0]) + 8, Y(mark[1])); g.moveTo(X(mark[0]), Y(mark[1]) - 8); g.lineTo(X(mark[0]), Y(mark[1]) + 8); g.stroke(); }
+}
+$('tilt').oninput = drawSaddle; drawSaddle();
+
+// ---- the data
+function rnd(seed) { let s = seed; return () => { s = (s * 1103515245 + 12345) % 2147483648; return s / 2147483648; }; }
+function gauss(r) { return Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(2 * Math.PI * r()); }
+function sample(kind) {
+  const r = rnd(7), rows = [];
+  if (kind === 'price') {
+    for (const t of RG_TASKS) if (t.kind === 'calculate') { const f = t.input.split('\n').map(l => +l.split(':')[1]); rows.push([f[1], f[2], null, f[0]]); }
+    // net is the right answer for each task; recompute it here the same way the benchmark does, in cents
+    return rows.map(([s, u, _, p]) => [s, u, (Math.round(s * 100) * u - Math.round(p * 100)) / 100, p]);
+  }
+  for (let i = 0; i < 400; i++) {
+    const x = -5 + 10 * r(), y = -5 + 10 * r();
+    const z = kind === 'sum' ? x + y : kind === 'square' ? x * x : (x - 1.5) * (y + 2) + 3 + (kind === 'noisy' ? 0.5 * gauss(r) : 0);
+    rows.push([x, y, z]);
+  }
+  return rows;
+}
+function fill() { $('data').value = sample($('sample').value).map(r => r.map(v => +v.toFixed(4)).join(', ')).join('\n'); }
+$('sample').onchange = () => { fill(); run(); };
+function parse() { return $('data').value.split('\n').map(l => l.trim().split(/[\s,;]+/).map(Number)).filter(r => r.length >= 3 && r.slice(0, 3).every(Number.isFinite)); }
+function range(v, pad) { const lo = Math.min(...v), hi = Math.max(...v), p = (hi - lo || 1) * (pad || 0.08); return [lo - p, hi + p]; }
+function run() {
+  const rows = parse(); if (rows.length < 12) { $('verdict').textContent = 'need at least 12 rows'; return; }
+  const x = rows.map(r => r[0]), y = rows.map(r => r[1]), z = rows.map(r => r[2]); const w = rows.every(r => Number.isFinite(r[3])) ? rows.map(r => r[3]) : null;
+  const d = ProductDetect.detect(x, y, z, w);
+  const px = ProductDetect.pinch(x, z), py = ProductDetect.pinch(y, z);
+  scatter($('vTop'), x.map((v, i) => [v, y[i]]), range(x), range(y), null, 'x', 'y');
+  scatter($('vX'), y.map((v, i) => [v, z[i]]), range(y), range(z), [py[0], py[1]], 'y', 'z');
+  scatter($('vY'), x.map((v, i) => [v, z[i]]), range(x), range(z), [px[0], px[1]], 'x', 'z');
+  const why = d.reached < 0.5 ? `the rule reaches only ${(d.reached * 100).toFixed(0)}% of the column` : 'a plain linear rule fits as well, so the product term is not needed';
+  $('verdict').innerHTML = d.product ? `<span class="ok">a product</span>: ${d.rule}` : `<span class="no">not a product</span>: ${why}, and the page will not claim one`;
+  const g = v => Number.isFinite(v) ? Number(v.toPrecision(4)) : '–';
+  const rowsHtml = [
+    ['offset a, read off the shape (pinch of the x view)', g(d.shape.a)], ['offset a, from the fit', g(d.fit.a)],
+    ['offset b, read off the shape (pinch of the y view)', g(d.shape.b)], ['offset b, from the fit', g(d.fit.b)],
+    ['constant c, the band\'s height at the pinch', g(d.shape.c)], ['constant c, from the fit', g(d.fit.c)],
+    ['share of the column the rule reaches', (d.reached * 100).toFixed(1) + '%'],
+    ['spread of the column', g(d.spreadZ)], ['spread of the residual', g(d.spreadResidual)], ['spread of the residual without the product term', g(d.spreadWithoutXY)],
+    w ? ['fourth column w, coefficient from the fit', g(d.fit.k)] : null,
+  ].filter(Boolean).map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join('');
+  $('results').innerHTML = rowsHtml;
+  $('note').textContent = d.product
+    ? 'The residual is what the rule does not reach. On an exact product it is zero; on a noisy one it is the noise and nothing more. The shape reading and the fit should agree; where they do not, the pinch is near the edge of the range and the fit is the one to trust.'
+    : (w ? '' : 'If a fourth column is part of the rule, add it as w on each line and the rule may use it: net = saving × uses − price is not a product of two columns, and the page says so until price is given.');
+}
+$('run').onclick = run;
+fill(); run();
+</script>
+</body>
+</html>
