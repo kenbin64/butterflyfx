@@ -109,6 +109,20 @@
           rows: the stronger model's self-check says yes almost every time, so there was little cost to remove; and
           a bug in my gate refused correct answers whose input wrote the month as a word. The bug is fixed and the
           rerun is reported beside this result, not instead of it.</li>
+      <li><b>The rerun with the fixed gate (labelled post hoc), held-out:</b> on the 3B, right 60.0 percent, wrong 3.3,
+          no answer 36.7, at 464 tokens per correct answer, 5.9 times fewer than the pipeline. On the 7B, right 69.2
+          percent against the pipeline's 68.3, wrong 8.3 against 31.7, at 325 tokens against 520, 1.6 times fewer
+          against a bar of 2. So with the false refusals gone the gate beats the model checker on right and wrong
+          answers on both models; the token bar still fails on the 7B, and the 7B's remaining wrong answers are all
+          arithmetic in the right shape, which a shape gate cannot see and a relation that computes the sum would.</li>
+      <li><b>The model answering in the language itself</b> (the second experiment, one call each, same tasks):
+          on the 7B coding model, relation lines with sources were right 68.3 percent against prose 69.2 and a
+          Python program the model wrote 60.8, and wrong 0.0 percent against 30.8 and 39.2; on the arithmetic task
+          100 percent against prose at 0, because the model only read the figures and the rule did the sum. The
+          half that did not survive: the models could not hold the form unaided (3B a quarter of the time, 7B two
+          thirds, nearly every miss a right value with its source left off), and relations cost about 1.7 times
+          prose per correct answer. Never wrong, dearer than prose, not yet native. Constrained decoding is the
+          next run.</li>
       <li><b>What the gate let through, on both models,</b> was exactly what a shape-and-source check cannot see:
           sentiment misjudged, arithmetic wrong in the right shape, a capitalised title. Judgment and computation,
           which belong to a person or to a relation that computes.</li>
