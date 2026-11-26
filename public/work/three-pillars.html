@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Three Pillars · let software check the AI, not another AI · Kenneth W. Bingham</title>
+<meta name="description" content="A deterministic verification gate for AI-assisted development: software, not another AI, proves AI-written or human-written code is correct. On a real Java project it caught 41 of 41 planted bugs for zero tokens, where a single AI-review pass cost about 1,500 and proved nothing.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://butterflyfx.us/work/three-pillars.html">
+<link rel="icon" href="/assets/butterfly.png">
+<link rel="stylesheet" href="/site.css">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://butterflyfx.us/work/three-pillars.html">
+<meta property="og:title" content="Three Pillars · let software check the AI, not another AI">
+<meta property="og:description" content="Deterministic verification for AI-assisted development. 41 of 41 planted bugs caught on real code, for zero tokens. The human directs, the AI writes, software proves it.">
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="/">Kenneth&nbsp;W.&nbsp;Bingham</a>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/#work">Work</a>
+      <a href="/resume.html">Resume</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="https://github.com/kenbin64" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="kicker">case study · Python, one engine for many languages · deterministic verification · AI-assisted, measured</p>
+    <h1>Don't trust AI code. Test it, with deterministic software.</h1>
+    <p class="lede">
+      <b>Three Pillars</b> is a gate for software built with AI. Three roles do the work: the human directs and gives
+      the final word, the AI writes the code, and deterministic software proves it. The software does the verifying,
+      so there is no AI reviewing AI and no tokens spent on the checks. It works on AI-written or human-written code,
+      at any scope, with no login and no server. On a real Java project it caught 41 of 41 planted bugs for zero
+      tokens, where a single AI-review pass cost about 1,500 and still could not prove the tests caught the bugs.
+    </p>
+    <div class="btn-row">
+      <a class="btn" href="#video">Watch the two-minute video</a>
+      <a class="btn ghost" href="https://github.com/kenbin64/three-pillars-gate" rel="noopener">Source on GitHub</a>
+      <a class="btn ghost" href="https://github.com/kenbin64/three-pillars-gate/blob/main/USER-GUIDE.md" rel="noopener">User guide</a>
+      <a class="btn ghost" href="#proof">The numbers</a>
+    </div>
+  </div>
+</section>
+
+<section id="video">
+  <div class="wrap narrow">
+    <video controls preload="metadata" poster="/work/three-pillars-poster.png" style="width:100%;border-radius:12px;border:1px solid #2b3a6b;background:#0b1020">
+      <source src="/work/three-pillars.mp4" type="video/mp4">
+      Your browser cannot play this video. <a href="/work/three-pillars.mp4">Download it</a>.
+    </video>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>The problem</h2>
+    <p>
+      AI writes code fast now, and the part nobody has solved is trust. You cannot look at a block of generated code
+      and know it is right, and the two ways people try both fall short. Point another AI at it, and a confident wrong
+      review reads exactly like a correct one, because the thing checking is the same kind of thing that made the
+      mistake. Read it yourself, and manual review does not scale, gets tired, and slides past the one edge case that
+      ships the bug.
+    </p>
+
+    <h2>Why it is hard</h2>
+    <ul>
+      <li><b>A checker that can guess is not a checker.</b> Asking a model "is this correct" produces a confident
+          word, not a verification, and it costs as much as writing the code did.</li>
+      <li><b>Manual review is not proof and not repeatable.</b> It is real work and worth doing, but it does not scale
+          and it does not give the same answer twice.</li>
+      <li><b>"It runs" is not "it is right".</b> Code can pass its tests and still be the wrong code, if the tests are
+          weak or the requirement was never written down.</li>
+      <li><b>Verification cannot cost more than the code.</b> A check that spends tokens to do what software does for
+          free is the waste the whole thing is meant to remove.</li>
+    </ul>
+
+    <h2>What it does</h2>
+    <ul>
+      <li><b>Three pillars, each doing what it alone is good at.</b> The human is the architect: directs, sets the
+          rules, gives the final word. The AI writes the code and the tests. Software proves it, deterministically,
+          for zero tokens. Remove any one and it falls over.</li>
+      <li><b>The config is the law, checked first.</b> A JSON file you build in the browser or write by hand holds the
+          rules. A broken law blocks before any code is read, and the certificate's fingerprint covers the config, so
+          changing it re-opens the loop.</li>
+      <li><b>It runs the tests, then tests the tests.</b> Mutation testing changes the code in small ways and checks
+          the tests notice, so weak tests that pass but catch nothing are blocked. It captures exceptions, reads
+          stack traces, and drives the error paths, not just the happy path.</li>
+      <li><b>It checks the code itself.</b> Style and your own direction (the code is what you asked for), bloat,
+          modularity (spaghetti and hard-to-test functions flagged and told to break up), and security
+          (vulnerabilities, brittle code, exploitable patterns). Third-party library risk is reported, and blocks
+          only if you flag that you care.</li>
+      <li><b>One engine, many languages.</b> The checks are the same in every language; only the tool behind them
+          changes, in one dispatch, with no separate module per language. Python natively; Java, JavaScript and CSS
+          through TestThisPuppy.</li>
+      <li><b>It reports for everyone.</b> Plain language for the person, machine-readable for the AI, and a visual
+          report with color-coded severity: show-stopper and critical in red, major orange, minor yellow, reported
+          blue, pass green. Nothing ships until every check is green and the human signs.</li>
+    </ul>
+
+    <h2 id="proof">The proof</h2>
+    <ul>
+      <li><b>On real code.</b> The engine was run on a real Java project: 19 of 19 tests passed, and mutation caught
+          41 of 41 planted bugs, 100 percent, in about fourteen seconds, for zero AI tokens.</li>
+      <li><b>The cost, measured.</b> On the verification work for one module, the software gate spent 0 tokens where a
+          single AI-review pass spent about 1,500 and still could not prove the tests caught the bugs. In a loop the
+          AI cost repeats every iteration; the software stays at zero.</li>
+      <li><b>The loop, demonstrated.</b> A sample library is blocked with happy-path tests (mutation shows the tests
+          are weak, the direction check flags too few), goes green when the edge tests are added, and certifies only
+          when the human signs. Deterministic: the same verdict and fingerprint on every rerun.</li>
+      <li><b>It surfaces real risk.</b> On the Java project the library scan found a dozen known CVEs in its
+          dependencies and reported them; whether that blocks the ship is the human's call, not a default.</li>
+    </ul>
+
+    <h2>Technologies and skills</h2>
+    <ul>
+      <li><b>Python 3</b> for the gate and the native-lane checks (tests, mutation, style, direction, bloat, security),
+          built on the standard library, no third-party packages to run the example.</li>
+      <li><b>TestThisPuppy</b> as the engine for the Java, JavaScript and CSS lanes: PIT mutation, PMD and SpotBugs,
+          ESLint and Stylelint, and an OSV library scan.</li>
+      <li><b>A browser config builder</b> (vanilla HTML and JavaScript, no server) that turns checkboxes into the JSON
+          the gate reads, and a color-coded HTML report.</li>
+      <li><b>AI-assisted engineering.</b> I set the design, the rules, the checks and the standards; an AI coding
+          assistant wrote and tested the code under my direction, and the gate held it to the same bar as everything
+          else.</li>
+    </ul>
+
+    <h2>What it does not claim</h2>
+    <ul>
+      <li>Software can only check what you specify, so a missing requirement passes green. The hard thinking moves to
+          writing a clear spec.</li>
+      <li>Tests passing and mutation high means the tests are strong and the code passes them, not that the
+          specification is right.</li>
+      <li>Not everything is deterministically checkable: real-world performance, novel security, and whether the
+          product is good need human judgment, not a checkmark.</li>
+      <li>The gate itself has to be trusted, and it is held to its own tests. This is discipline plus a deterministic
+          engine, not magic.</li>
+    </ul>
+
+    <div class="metrics">
+      <div class="metric"><span class="n">41/41</span><span class="l">planted bugs caught on real Java</span></div>
+      <div class="metric"><span class="n">0 tokens</span><span class="l">to verify, vs ~1,500 for one AI review</span></div>
+      <div class="metric"><span class="n">same verdict</span><span class="l">every run, AI or human code</span></div>
+      <div class="metric"><span class="n">no login</span><span class="l">no server, no AI needed to run it</span></div>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <p>
+      <a href="/">Home</a> &middot;
+      <a href="https://github.com/kenbin64/three-pillars-gate" rel="noopener">Source</a> &middot;
+      <a href="https://github.com/kenbin64/three-pillars-gate/blob/main/USER-GUIDE.md" rel="noopener">User guide</a> &middot;
+      <a href="/contact.html">Contact</a>
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
