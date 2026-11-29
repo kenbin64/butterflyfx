@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 640" role="img" aria-labelledby="title desc">
+  <title id="title">AI-assisted programming as directed pair work</title>
+  <desc id="desc">A system flow from human direction to an AI proposal to software checks, with results returned to the human.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#07151a"/><stop offset="1" stop-color="#142b33"/></linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#2cf0ff"/><stop offset=".55" stop-color="#4dffb0"/><stop offset="1" stop-color="#c79aff"/></linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="24"/></filter>
+  </defs>
+  <rect width="1440" height="640" rx="28" fill="url(#background)"/>
+  <circle cx="1210" cy="320" r="190" fill="#31f0c0" opacity=".08" filter="url(#soft)"/>
+  <path d="M48 48h1344v544H48z" fill="none" stroke="#6ecab1" stroke-opacity=".36" stroke-width="2"/>
+  <text x="92" y="132" fill="#70efd0" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="700" letter-spacing="4">THE WORKING LOOP</text>
+  <text x="92" y="210" fill="#f3faf8" font-family="Arial,Helvetica,sans-serif" font-size="56" font-weight="750">A person directs.</text>
+  <text x="92" y="276" fill="#f3faf8" font-family="Arial,Helvetica,sans-serif" font-size="56" font-weight="750">AI helps build.</text>
+  <text x="92" y="342" fill="#f3faf8" font-family="Arial,Helvetica,sans-serif" font-size="56" font-weight="750">Software checks.</text>
+  <text x="94" y="403" fill="#c5d9de" font-family="Arial,Helvetica,sans-serif" font-size="25">The result comes back to the person.</text>
+  <g font-family="Arial,Helvetica,sans-serif">
+    <g transform="translate(790 102)">
+      <rect width="250" height="336" rx="20" fill="#0e252a" stroke="#4dffb0" stroke-opacity=".8" stroke-width="2"/>
+      <text x="28" y="48" fill="#8ff6d5" font-size="19" font-weight="700" letter-spacing="2">HUMAN</text>
+      <text x="28" y="100" fill="#f3faf8" font-size="22" font-weight="700">Input</text><text x="28" y="132" fill="#b7ccd1" font-size="18">Need, user, limits</text>
+      <path d="M28 155h194" stroke="#477377"/><text x="28" y="198" fill="#f3faf8" font-size="22" font-weight="700">Transform</text><text x="28" y="230" fill="#b7ccd1" font-size="18">Clarify and direct</text>
+      <path d="M28 253h194" stroke="#477377"/><text x="28" y="296" fill="#f3faf8" font-size="22" font-weight="700">Output</text><text x="28" y="322" fill="#8ff6d5" font-size="17">A clear work brief</text>
+    </g>
+    <g transform="translate(1090 102)">
+      <rect width="250" height="336" rx="20" fill="#0e252a" stroke="#2cf0ff" stroke-opacity=".8" stroke-width="2"/>
+      <text x="28" y="48" fill="#77e9f1" font-size="19" font-weight="700" letter-spacing="2">AI</text>
+      <text x="28" y="100" fill="#f3faf8" font-size="22" font-weight="700">Input</text><text x="28" y="132" fill="#b7ccd1" font-size="18">Brief + context</text>
+      <path d="M28 155h194" stroke="#477377"/><text x="28" y="198" fill="#f3faf8" font-size="22" font-weight="700">Transform</text><text x="28" y="230" fill="#b7ccd1" font-size="18">Explore and draft</text>
+      <path d="M28 253h194" stroke="#477377"/><text x="28" y="296" fill="#f3faf8" font-size="22" font-weight="700">Output</text><text x="28" y="322" fill="#77e9f1" font-size="17">A proposed change</text>
+    </g>
+    <path d="M1044 270h39" stroke="url(#edge)" stroke-width="5"/><path d="m1077 260 14 10-14 10" fill="none" stroke="#74e6cf" stroke-width="5"/>
+    <path d="M1190 448v50H916v-52" fill="none" stroke="#c79aff" stroke-width="3" stroke-dasharray="7 8"/><path d="m906 458 10-16 10 16" fill="none" stroke="#c79aff" stroke-width="3"/>
+    <text x="955" y="531" fill="#d6c4f4" font-size="17" font-weight="700" letter-spacing="1">SOFTWARE CHECKS THE CHANGE</text>
+    <text x="790" y="560" fill="#9eb7bd" font-size="17">Results return as the human's next input.</text>
+  </g>
+  <g transform="translate(92 514)" font-family="Arial,Helvetica,sans-serif"><rect width="506" height="58" rx="29" fill="#b7efd5"/><text x="253" y="38" fill="#0a2426" text-anchor="middle" font-size="20" font-weight="800" letter-spacing="1">AI-ASSISTED PROGRAMMING, DONE RIGHT</text></g>
+</svg>
