@@ -1,0 +1,299 @@
+{
+  "schemaVersion": 1,
+  "name": "Kenneth W. Bingham",
+  "contactUrl": "https://kwbingham.com/contact",
+  "portfolioUrl": "https://kwbingham.com",
+  "githubUrl": "https://github.com/kenbin64",
+  "linkedinUrl": "https://www.linkedin.com/in/kenneth-bingham-11378b10",
+  "experience": [
+    {
+      "id": "evaluation-role",
+      "title": "AI Engineer, Evaluation and Reliability",
+      "employer": "Handshake AI · Contract",
+      "dates": "May 2026 (contract assignments; inactive)",
+      "accomplishments": [
+        "Built Docker-based AI training harnesses and evaluated agent behavior with repeatable test runs.",
+        "Built offline evaluation and deterministic pre-submission checks to catch issues before review."
+      ],
+      "resumeLead": "Built Docker-based AI training harnesses and repeatable agent evaluations, with offline deterministic checks to catch issues before review.",
+      "resumeDetail": ""
+    },
+    {
+      "id": "defense-role",
+      "title": "Software Developer",
+      "employer": "DTSI · U.S. Air Force",
+      "dates": "Apr 2024 to May 2026",
+      "accomplishments": [
+        "Redesigned a CMS site with graphical buttons and a more inviting interface. The change was well received and helped build user acceptance.",
+        "Built and maintained Air Force logistics and hazardous-materials software under DoD change control using C#, .NET, Razor Pages, Java, Spring Boot, and SQL Server.",
+        "Improved regression coverage and configured Azure DevOps and TFS build and deployment workflows."
+      ],
+      "resumeLead": "Improved CMS user acceptance by redesigning a generic interface with graphical buttons; built and maintained Air Force logistics and hazardous-materials workflows under DoD change control.",
+      "resumeDetail": "C#, .NET, Razor Pages, Java, Spring Boot, SQL Server; Azure DevOps and TFS build and deployment workflows; regression testing."
+    },
+    {
+      "id": "humana-role",
+      "title": "Software Developer",
+      "employer": "Humana · Contract via Brooksource",
+      "dates": "Feb 2022 to Jan 2024",
+      "accomplishments": [
+        "Worked on Medicare Advantage, HL7 and FHIR interoperability, and claims data exchange under HIPAA.",
+        "Modernized .NET Framework applications to .NET 6. Built C# services and Angular front ends for insurance claims under HIPAA.",
+        "Worked on HL7 and FHIR interoperability, SQL Server data exchange, Python ETL, and Azure deployments."
+      ],
+      "resumeLead": "Modernized legacy .NET Framework applications to .NET 6 for insurance claims; built C# services and Angular interfaces supporting Medicare Advantage and HIPAA-regulated data exchange.",
+      "resumeDetail": "HL7, FHIR, SQL Server data exchange, Python ETL, Azure deployments and SharePoint."
+    },
+    {
+      "id": "java-roles",
+      "title": "Software Developer",
+      "employer": "Systems Implementers · U.S. Air Force",
+      "dates": "Apr 2021 to Dec 2021",
+      "accomplishments": [
+        "Built Java, Spring Boot, Hibernate, and Angular workflows for aircraft-parts testing and tracking, replacing manual spreadsheets."
+      ],
+      "resumeLead": "Replaced manual aircraft-parts quality tracking spreadsheets with Java, Spring Boot, Hibernate and Angular workflows.",
+      "resumeDetail": ""
+    },
+    {
+      "id": "collabera-role",
+      "title": "Java Developer",
+      "employer": "Collabera · Contract",
+      "dates": "Nov 2018 to Aug 2019",
+      "accomplishments": [
+        "Built TIBCO and Spring Boot messaging for Norfolk Southern locomotive fuel-efficiency work. Built a parallel Java and Selenium test framework for the IBM/Gwinnett schools engagement."
+      ],
+      "resumeLead": "Built TIBCO and Spring Boot locomotive fuel-efficiency messaging for Norfolk Southern; built a parallel Java and Selenium test framework for IBM/Gwinnett schools.",
+      "resumeDetail": ""
+    },
+    {
+      "id": "incomm-role",
+      "title": "Developer in Test",
+      "employer": "InComm",
+      "dates": "Apr 2018 to Aug 2018",
+      "accomplishments": [
+        "Automated browser tests with Selenium WebDriver, TestNG, and Postman. Used an early version of my independent tool, TestThisPuppy."
+      ],
+      "resumeLead": "Automated browser workflows with Selenium WebDriver, TestNG and Postman, using an early version of independent TestThisPuppy.",
+      "resumeDetail": ""
+    },
+    {
+      "id": "finicity-role",
+      "title": "Java Developer",
+      "employer": "Finicity · Via Software Technology Group",
+      "dates": "Sep 2017 to Apr 2018",
+      "accomplishments": [
+        "Built test-driven Spring Boot REST APIs for financial-data aggregation and lender reports with Spring Data, Hibernate, Spring Security, JUnit, and AWS. Adapted TestThisPuppy for the engagement."
+      ],
+      "resumeLead": "Built test-driven financial-data aggregation and lender-report REST APIs with Spring Boot, Spring Data, Hibernate, Spring Security, JUnit and AWS.",
+      "resumeDetail": ""
+    },
+    {
+      "id": "wex-role",
+      "title": "Java Developer",
+      "employer": "WEX",
+      "dates": "Feb 2017 to Sep 2017",
+      "accomplishments": [
+        "Built customer portal and CRM features for a fleet fuel-card platform with Java, Servlets, JSP, and Oracle."
+      ],
+      "resumeLead": "Built customer portal and CRM features for a commercial fleet fuel-card platform using Java, Servlets, JSP and Oracle.",
+      "resumeDetail": ""
+    },
+    {
+      "id": "cuprodigy-role",
+      "title": "Java Developer",
+      "employer": "CUProdigy",
+      "dates": "Apr 2015 to Feb 2017",
+      "accomplishments": [
+        "Built Spring Boot services and a GWT front end for a credit union core. Worked on payment buckets and overdraft reconciliation, built reports with JasperReports, and used Spring Data JPA and TeamCity."
+      ],
+      "resumeLead": "Built Spring Boot credit-union services and GWT screens for payment buckets and overdraft reconciliation, with JasperReports, Spring Data JPA and TeamCity.",
+      "resumeDetail": ""
+    },
+    {
+      "id": "axis41-role",
+      "title": "Java Developer",
+      "employer": "Axis41 · Via ConsultNet",
+      "dates": "Nov 2014 to Apr 2015",
+      "accomplishments": [
+        "Built AEM components and began developing TestThisPuppy, my independent Selenium WebDriver testing tool."
+      ],
+      "resumeLead": "Built AEM components and began developing independent TestThisPuppy to automate Selenium WebDriver testing.",
+      "resumeDetail": ""
+    },
+    {
+      "id": "stg-role",
+      "title": "Software Consultant",
+      "employer": "Software Technology Group",
+      "dates": "Sep 2011 to Jun 2014",
+      "accomplishments": [
+        "Helped build the first Missionary Portal for The Church of Jesus Christ of Latter-day Saints in 2012. Developed Java and Spring features for missionaries worldwide and was commissioned to build a standalone preview that let senior Church leaders explore the portal without signing in. They welcomed the preview and nicknamed it Moriancumer after the demo missionary.",
+        "Contributed to CourtView, a judicial case management and payments application."
+      ],
+      "resumeLead": "Helped build the 2012 Missionary Portal in Java and Spring; created a sign-in-free preview for Church leadership that was well received. Also contributed to CourtView judicial case management and payments.",
+      "resumeDetail": ""
+    }
+  ],
+  "education": [
+    "B.S. in Computer Science, Weber State University, 2011",
+    "CompTIA A+",
+    "Earned Scrum certification on two occasions",
+    "Previously held U.S. Air Force Secret clearance"
+  ],
+  "projects": [
+    {
+      "id": "testing",
+      "name": "TestThisPuppy",
+      "url": "https://testthispuppy.com",
+      "description": "Built deterministic Selenium, API, unit and regression test automation for human-written and AI-generated code, with disposable test databases. Built and verified a VS Code extension; native debugger fixtures passed, and mock issue-tracker workflows support human-approved changes."
+    },
+    {
+      "id": "retrieval",
+      "name": "citeline",
+      "url": "https://kwbingham.com/work/citeline",
+      "description": "Built a FastAPI and pgvector retrieval service that cites supporting regulations or abstains, with a labeled evaluation set."
+    },
+    {
+      "id": "tools",
+      "name": "MCP Gateway",
+      "url": "https://kwbingham.com/work/mcp-gateway",
+      "description": "Built a read-only MCP tool server with schema validation, audit logging, and tests for refusal paths."
+    },
+    {
+      "id": "memory",
+      "name": "Kravitz Mind",
+      "url": "https://kwbingham.com/work/kravitz-mind",
+      "description": "Built an MCP memory server with a provenance gate and measured retrieval and input-token use on short sessions."
+    },
+    {
+      "id": "release",
+      "name": "Three Pillars",
+      "url": "https://kwbingham.com/work/three-pillars",
+      "description": "Built a deterministic release gate with behavioral, mutation, and code-quality checks for AI-assisted development."
+    },
+    {
+      "id": "media",
+      "name": "ButterflyFX Podcast Creator",
+      "url": "https://kwbingham.com/work/podcaster",
+      "description": "Built a JavaScript media workspace that synchronizes script cues, captions, and on-screen graphics."
+    },
+    {
+      "id": "gamemaker",
+      "name": "GameMakerHD",
+      "url": "https://kwbingham.com/work/adaptive-game-rendering",
+      "description": "Reduced drawn geometry from 45,260 to 6,516 triangles in one fixed-camera browser scene through adaptive Blender asset representations, keeping physics and picking independent of visual detail. Draw calls went from 52 to 50 in that scene."
+    },
+    {
+      "id": "holy-grail",
+      "name": "Dimensional Programming | Holy Grail",
+      "url": "https://dimensionalprogramming.com/",
+      "description": "Built a reusable Point and Relationship dependency graph for invoice, inventory and scheduling workflows. In the published tax-rate example, incremental evaluation used 2 transforms versus 7 for full recomputation, with identical results. Measured transform executions in that test."
+    },
+    {
+      "id": "benchmark",
+      "name": "AI workflow benchmark",
+      "url": "https://kwbingham.com/work/when-to-use-ai",
+      "description": "Compared model-only handling to software-first routing on 12 short local tasks. Seven were routed by hand to ordinary code; model token count fell from 352 to 161 (54.3%). Measured on one local model and task set."
+    }
+  ],
+  "variants": {
+    "general": {
+      "label": "General software engineering",
+      "filename": "Kenneth_Bingham_General_Resume.pdf",
+      "headline": "Senior Software Engineer | Full-Stack Development and Applied AI",
+      "summary": "Senior software engineer and applied AI practitioner delivering enterprise systems since 2011. I modernize legacy applications, turn manual workflows into maintainable services, and make outcomes independently testable. I bring Java/Spring Boot, C#/.NET, databases, cloud delivery and a practical human-directed AI workflow.",
+      "skills": [
+        {
+          "category": "Backend and data",
+          "detail": "Java, Spring Boot, C#, .NET, Python, FastAPI, REST APIs, PostgreSQL, SQL Server, Oracle"
+        },
+        {
+          "category": "Frontend",
+          "detail": "Angular, TypeScript, JavaScript, HTML, CSS, Razor Pages"
+        },
+        {
+          "category": "Refactoring and troubleshooting",
+          "detail": "Technical debt reduction, debugging, stack traces, application log searches, browser developer tools"
+        },
+        {
+          "category": "Testing and delivery",
+          "detail": "Mockito, JUnit, Postman, Selenium WebDriver, Testcontainers, Git, Docker, Azure DevOps"
+        },
+        {
+          "category": "Applied AI and systems",
+          "detail": "Agent evaluation, MCP, grounded retrieval, ETL, DoD change control, HL7, FHIR"
+        }
+      ],
+      "projectIds": [
+        "testing",
+        "holy-grail",
+        "benchmark",
+        "gamemaker"
+      ]
+    },
+    "ai": {
+      "label": "AI engineering",
+      "filename": "Kenneth_Bingham_AI_Resume.pdf",
+      "headline": "AI Engineer | Evaluation, Agents and Retrieval",
+      "summary": "AI engineer grounded in enterprise software delivery. I build agent evaluation harnesses, auditable tools and retrieval workflows, using AI for reasoning and deterministic software for repeatable checks. I own the design, code review, verification and release decisions rather than relying on a model to judge its own work.",
+      "skills": [
+        {
+          "category": "AI evaluation",
+          "detail": "Coding benchmarks, pass@k, groundedness evaluation, rubrics, refusal tests"
+        },
+        {
+          "category": "Agents and retrieval",
+          "detail": "MCP, JSON-RPC, tool calling, Python, FastAPI, PostgreSQL, pgvector, Ollama"
+        },
+        {
+          "category": "Software engineering",
+          "detail": "Java, Spring Boot, REST APIs, C#, .NET, Angular, TypeScript, Azure DevOps, Docker"
+        },
+        {
+          "category": "Verification",
+          "detail": "JUnit, Selenium WebDriver, Testcontainers, automated integration and regression checks"
+        }
+      ],
+      "projectIds": [
+        "testing",
+        "benchmark",
+        "holy-grail",
+        "retrieval",
+        "tools"
+      ]
+    },
+    "coding": {
+      "label": "Coding and software development",
+      "filename": "Kenneth_Bingham_Coding_Resume.pdf",
+      "headline": "Senior Software Developer | Java, C# and Full-Stack",
+      "summary": "Hands-on senior software developer turning complex business rules into maintainable services, data models and usable interfaces. I modernize legacy Java and .NET systems, diagnose production defects and design repeatable tests. AI assists where useful; architecture and release accountability stay with me.",
+      "skills": [
+        {
+          "category": "Backend",
+          "detail": "Java, Spring Boot, Spring Data JPA, Hibernate, C#, .NET, REST APIs, JSON, XML, microservices"
+        },
+        {
+          "category": "Frontend",
+          "detail": "Angular, TypeScript, JavaScript, HTML, CSS, GWT, Razor Pages"
+        },
+        {
+          "category": "Data",
+          "detail": "SQL Server, Oracle, MySQL, PostgreSQL, MongoDB, stored procedures, ETL"
+        },
+        {
+          "category": "Delivery and QA",
+          "detail": "Selenium WebDriver, JUnit, TestNG, Mockito, Postman, Git, GitHub, TeamCity, Azure DevOps, Docker"
+        },
+        {
+          "category": "Troubleshooting",
+          "detail": "Refactoring, technical debt, stack traces, logs, browser developer tools, workflow and regression testing"
+        }
+      ],
+      "projectIds": [
+        "holy-grail",
+        "testing",
+        "gamemaker"
+      ]
+    }
+  }
+}
