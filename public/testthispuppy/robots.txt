@@ -1,0 +1,5 @@
+# testthispuppy.com
+User-agent: *
+Allow: /
+
+Sitemap: https://testthispuppy.com/sitemap.xml

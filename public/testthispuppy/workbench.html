@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestThisPuppy: don't read the code, test the code</title>
+<meta name="description" content="Human, AI, Software: AI writes code, deterministic software tests it. TestThisPuppy lints code with ESLint, Stylelint, PMD and SpotBugs, tests the tests with mutation testing, and tests a running app against its real database. Try the testing lint live in your browser.">
+<meta name="theme-color" content="#0b1220">
+<link rel="canonical" href="https://testthispuppy.com/testthispuppy/workbench.html">
+<link rel="icon" href="/assets/butterfly.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://testthispuppy.com/">
+<meta property="og:title" content="TestThisPuppy: don't read the code, test the code">
+<meta property="og:description" content="Human to AI to Software: AI writes code where cognition is needed, deterministic software repeats the checks. Lint the code, test the tests, exercise the running app and its real database, and verify test database cleanup. Try the testing lint live.">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/testthispuppy/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "TestThisPuppy",
+  "url": "https://testthispuppy.com/",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "description": "Deterministic testing for code people and AI write: code lint, library checks, unit tests, mutation testing, browser and database checks for running applications, and a fix list.",
+  "isAccessibleForFree": true,
+  "sameAs": ["https://github.com/kenbin64/testthispuppy"],
+  "author": { "@type": "Person", "name": "Kenneth W. Bingham", "url": "https://kwbingham.com/" }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="#top" aria-label="TestThisPuppy home"><span class="mark" aria-hidden="true">T</span><span>TestThisPuppy</span></a>
+    <nav class="site-nav" aria-label="On this page">
+      <a href="#why">Why test</a>
+      <a href="#headless">AI workflow</a>
+      <a href="#pillars">Human, AI, Software</a>
+      <a href="#lint">Testing lint</a>
+      <a href="#types">Test inventory</a>
+      <a href="#testing-stack">Testing stack</a>
+      <a href="#tools">Other tools</a>
+      <a href="#proof">Proof</a>
+      <a href="#get">Get it</a>
+    </nav>
+    <a class="header-cta" href="https://github.com/kenbin64/testthispuppy" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Deterministic testing for code people and AI write</p>
+      <h1>Don't read the code.<br><em>Test the code.</em></h1>
+      <p class="lede">A free testing toolkit for code you write with or without AI. <b>You set the expectations. AI can help write the code. Deterministic software runs the checks.</b> Then you review the evidence and decide what ships. The tests do not call a model or use AI tokens.</p>
+      <div class="btn-row">
+        <a class="btn primary" href="#lint">Run the testing lint <span aria-hidden="true">↓</span></a>
+        <a class="btn ghost" href="#types">See every check</a>
+        <a class="btn ghost" href="#get">Get the desktop app</a>
+        <a class="btn ghost" href="#promo">Watch the 6-minute demo</a>
+        <a class="btn ghost" href="https://github.com/kenbin64/testthispuppy" rel="noopener">Source on GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="hero-note">
+        <span>Source on GitHub</span>
+        <span>Java 21, Maven, Docker, Chrome</span>
+        <span>Runs on your computer</span>
+        <span>Free to use</span>
+      </div>
+    </div>
+    <figure class="terminal" aria-label="Excerpt from a recorded TestThisPuppy run">
+      <div class="terminal-bar" aria-hidden="true"><i></i><i></i><i></i><span>recorded run: puppy-check</span></div>
+      <div class="terminal-body">
+        <div class="cmd">check.cmd internal mode, each workflow repeated 50 times</div>
+        <div><span class="pass">PASS</span>  race      25 POST /api/customers at once       132 ms  <span class="dim">25 of 25 succeeded; customer grew by 25 (exact)</span></div>
+        <div><span class="pass">PASS</span>  wrong     fill the order form: customerId set to an option that does not exist  907 ms  <span class="dim">refused cleanly</span></div>
+        <div><span class="pass">PASS</span>  injection configured database input check                    757 ms  <span class="dim">stored safely as plain text; tables intact</span></div>
+        <div><span class="pass">PASS</span>  macro     customer-then-order #50          3493 ms  <span class="dim">14 steps passed</span></div>
+        <div><span class="pass">PASS</span>  cleanup   restore the database                 31 ms  <span class="dim">deleted 27, set back 0, put back 0, reset 2 sequences; database matches the snapshot exactly</span></div>
+        <div><span class="warn">143 passed, 0 failed</span></div>
+      </div>
+      <figcaption class="terminal-caption">Excerpt from the repository's recorded internal-mode run. <a href="https://kwbingham.com/work/testthispuppy-demo">Watch the step-by-step run</a>.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="stats" aria-label="Measured results">
+  <div class="wrap stats-grid">
+    <div class="stat"><span class="n">143/143</span><span class="l">checks passed in one recorded internal-mode run</span></div>
+    <div class="stat"><span class="n">4 bugs</span><span class="l">real bugs found on the demo app's first run</span></div>
+    <div class="stat"><span class="n">18/21</span><span class="l">defects found in a 21-defect benchmark with a written spec (v2)</span></div>
+    <div class="stat"><span class="n">0 tokens</span><span class="l">spent by the deterministic checks; the optional AI explainer is off by default</span></div>
+  </div>
+</section>
+
+<section class="band" id="why" aria-labelledby="why-title">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow">The problem</p>
+      <h2 id="why-title">Code is cheap to write and expensive to trust</h2>
+      <p>Generated code arrives fast, fluent and confident. Trust cannot come from how it reads. It has to come from what the code does when something checks it.</p>
+    </header>
+    <div class="problem-grid">
+      <article class="card">
+        <span class="num">01</span>
+        <h3>Plausible is not correct <span class="tag established">[Established]</span></h3>
+        <p>A language model writes the most likely next token. It has no built-in step that checks the result against the world. So the output can be fluent and still wrong: an invented API, a missing edge case, an error path that was never written, a condition that is subtly inverted.</p>
+      </article>
+      <article class="card">
+        <span class="num">02</span>
+        <h3>"It runs" is not proof <span class="tag observation">[Observation]</span></h3>
+        <p>Manual testing is necessary, but it is tedious and tends to cover the happy path and obvious edge cases. Code can pass those and still fail the moment it meets a wrong value, a hostile string, two requests at the same instant, or a cleanup step that never happens. The browser's own checks hide server bugs, because an attacker simply skips the browser.</p>
+      </article>
+      <article class="card">
+        <span class="num">03</span>
+        <h3>"Tests pass" is not proof <span class="tag observation">[Observation]</span></h3>
+        <p>A test suite is evidence only if its tests would fail when the code is wrong. Tests can assert nothing, miss a branch, or pass against a mock that behaves nothing like the real system. A green suite with weak tests is a false sense of safety.</p>
+      </article>
+      <article class="card">
+        <span class="num">04</span>
+        <h3>Another AI is not a verifier <span class="tag measured">[Measured]</span></h3>
+        <p>Eyeballing generated code only scratches the surface, and asking a model "is this correct" returns a confident word, not a proof. AI checking AI shares the same blind spots humans do, so it is not independent assurance. On Ken's Three Pillars comparison, one AI-review pass spent about 1,500 tokens and still could not prove the tests caught the bugs. The deterministic gate caught 41 of 41 planted bugs for zero tokens.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section ttp-workflow" id="headless">
+  <div class="wrap">
+    <div class="section-heading"><p class="eyebrow">Local, deterministic, human-approved</p><h2>Let AI help repair. Let software verify.</h2><p>TestThisPuppy is the official independent check for Ken's human-written and AI-assisted code. Tests run on your own computer. AI is optional and never determines a pass or failure.</p></div>
+    <div class="ttp-workflow-grid">
+      <article><div class="ttp-pup inspect"><span aria-hidden="true"></span></div><h3>1. Test and report</h3><p>Choose a file, folder or snippet. Run real project assertions, source checks, or a Selenium WebDriver workflow against the reviewed local app. Define expected values and steps yourself. PASS, FAIL, SKIP and AMBIGUOUS are separate outcomes.</p></article>
+      <article><div class="ttp-pup sad"><span aria-hidden="true"></span></div><h3>2. Diagnose with evidence</h3><p>In the actual cart example, the original test expected $10.83 and the program returned $5.41. The local headless report identified the failed assertion and its source location. AI proposed one implementation correction.</p></article>
+      <article><div class="ttp-pup repair"><span aria-hidden="true"></span></div><h3>3. Review before fixing</h3><p>AI presents the report first. Approve individual proposed fixes or all explicitly listed fixes. The guided headless repair previews exact before and after text, then writes only the approved change.</p></article>
+      <article><div class="ttp-pup happy"><span aria-hidden="true"></span></div><h3>4. Rerun and sign off</h3><p>All five original cart assertions passed after the approved repair; the request and test file were unchanged. That is measured evidence, not a guarantee of defect-free code. You make the final judgment.</p></article>
+    </div>
+    <div class="ttp-cli-note"><strong>For local AI assistants:</strong> the workbench includes a reusable Copy AI directive and a headless JSON request/report interface. The deterministic repair queue previews and applies verified eligible fixes without invoking AI; AI is the backup for actual implementation changes. The guarded repair flow runs locally using <code>ai-repair.cmd</code> or <code>ai-repair.sh</code>; the same original request is rerun after an approved edit. The public demonstration does not upload or execute your private project.</div>
+    <div class="ttp-cli-note"><strong>Choose the tests you need.</strong> Select individual checks or all applicable tests, save a reusable profile, and define expected results. Run native unit and integration tests, explicit Node CommonJS cases, syntax and lint checks, Java static analysis, mutation testing where configured, real Selenium DOM mapping and browser workflows, local HTTP contracts, and comparison with a passing regression baseline. Unsupported or ambiguous checks are identified instead of silently passing.</div>
+    <div class="ttp-cli-note"><strong>Test your own APIs, not other people&apos;s.</strong> Local API checks send real requests to your reviewed loopback service. Isolated Docker integration tests use request-matched canned third-party responses, verify exact mock call counts, and optionally create a throwaway PostgreSQL database. Unconfigured mock endpoints never forward requests; the isolated capsule has no external network. Trusted native project processes can otherwise make network calls. Only a separately authorized one-time live request should verify an external dependency.</div>
+    <div class="ttp-cli-note"><strong>Save tokens with deterministic repairs first.</strong> Verified corrections can be previewed and approved one at a time or as a list. Proven unused imports and safe local declarations are commented and flagged; parser-confirmed syntax corrections and formatting are repaired only when safe. For logic changes, copy an individual diagnostic or entire report for your chosen AI, or use the local editor and Node debugger. Rerun the unchanged tests and review the actual evidence.</div>
+    <div class="ttp-cli-note"><strong>Make this your standing AI workflow.</strong> <a href="/testthispuppy/ai-directive.md" download>Download the AI directive</a> for AGENTS.md or CLAUDE.md. Read the <a href="https://github.com/kenbin64/testthispuppy/blob/main/docs/AI-HEADLESS.md">Headless testing and repair guide</a> and <a href="https://github.com/kenbin64/testthispuppy/blob/main/docs/INTERACTIVE-WORKFLOW.md">Interactive testing guide</a>. AI is optional; the software determines the test outcome, and the human approves changes and signs off.</div>
+  </div>
+</section>
+<section class="band pillars-band" id="pillars" aria-labelledby="pillars-title">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow">How the work is organized</p>
+      <h2 id="pillars-title">Human → AI → Software</h2>
+      <p>This is deliberate, human-centered development, not vibe coding. People define success and sign off. AI is optional for drafting and direction. Software checks actual behavior against expectations rather than asking a model for a verdict.</p>
+    </header>
+    <div class="pillars">
+      <article class="pillar">
+        <div class="step"><b>1</b> Input</div>
+        <h3>Human</h3>
+        <div class="role">Directs, decides, and tests what needs judgment</div>
+        <p>Sets the goal, the rules, the acceptance criteria and the line that must not be crossed. Chooses where AI needs cognition and where plain software should repeat the work. Owns the trade-offs, steers revisions, reviews the evidence, makes the final call, and does the manual testing that still needs a person. Manual testing is necessary, but tedious and shallow: it mostly covers the happy path and obvious edge cases.</p>
+        <span class="lens">Input is what goes in.</span>
+      </article>
+      <article class="pillar">
+        <div class="step"><b>2</b> Transform</div>
+        <h3>AI</h3>
+        <div class="role">Writes software, used only where cognition is needed</div>
+        <p>Explores options, writes the code and the tests, and revises against evidence. In production it belongs only where cognition or judgment is needed, not in place of ordinary automation or repetition, because AI drifts between runs and is not deterministic. It is fast at producing candidates, never the source of the verdict.</p>
+        <span class="lens">Transform is the transition. [Framing] Staying in the same direction is recursive. Moving to a new direction is transformative and becomes a new point in that direction.</span>
+      </article>
+      <article class="pillar">
+        <div class="step"><b>3</b> Output</div>
+        <h3>Software</h3>
+        <div class="role">Repeats and verifies deterministically</div>
+        <p>Given the same conditions, software returns the same result every run. It is the right place for repetition: lint the code, run the project's unit tests, mutate the code to test the tests, drive the running app in a browser, check its real database, and restore it exactly. Returns pass or fail with line numbers, counts and a fix list, and never asks an AI to check itself.</p>
+        <span class="lens">The output is a perpendicular direction, an independent axis. In the lens z = xy, a new dimension, not a copy of the AI's opinion. [Framing]</span>
+      </article>
+    </div>
+    <section class="loop-note" id="test-loop" aria-labelledby="test-loop-title">
+      <div>
+        <h3 id="test-loop-title">Input &rarr; Transform &rarr; Output</h3>
+        <p>At its simplest, a system takes something in, does something to it, and produces a result. That output can go back into the same operation, or it can become the input to the next one.</p>
+        <p><strong>In TestThisPuppy:</strong> Start with your code and what you expect it to do. Run the tests. The report tells you what happened. If checkout charged the wrong total, that failure becomes the input for a fix you can review. The corrected code goes back into the same test. The fix isn&rsquo;t done until the test confirms it.</p>
+      </div>
+    </section>
+    <div class="ai-fit" id="ai-fit" aria-labelledby="ai-fit-title">
+      <h3 id="ai-fit-title">Where AI belongs <span class="tag observation">[Observation]</span></h3>
+      <p>Ken's working direction for Human → AI → Software: the bulk of building and using AI is software around the model, with AI in production only where cognition is needed.</p>
+      <div class="fit-grid">
+        <article class="fit-card">
+          <h4>Something new or ambiguous</h4>
+          <p>AI helps draft, explore and revise. A person still owns the decision, the acceptance criteria and the final call.</p>
+        </article>
+        <article class="fit-card">
+          <h4>The same task, repeated</h4>
+          <p>Use software, not AI. Given the same conditions it returns the same answer every time; AI can drift between runs and is not built to be deterministic.</p>
+        </article>
+        <article class="fit-card">
+          <h4>Checking the result</h4>
+          <p>Use deterministic tests, not another AI and not eyeballing. A model checking its own or another model's output shares the same blind spots.</p>
+        </article>
+        <article class="fit-card">
+          <h4>A person clicking through</h4>
+          <p>Keep manual testing for judgment, usability and the unexpected. It is necessary, but tedious and only scratches the happy path and obvious edge cases.</p>
+        </article>
+      </div>
+    </div>
+    <div class="pillars-links">
+      <a href="https://kwbingham.com/work/three-pillars">Read the Three Pillars case study <span aria-hidden="true">↗</span></a>
+      <a href="https://kwbingham.com/work/testthispuppy#how-it-was-built">See how a build was directed, prompt by prompt <span aria-hidden="true">↗</span></a>
+      <a href="https://kwbingham.com/work/relation-gate">Relation Gate: gate what an AI answers <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="band lint-band" id="lint" aria-labelledby="lint-title">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow">Try it in your browser</p>
+      <h2 id="lint-title">The testing lint, running live</h2>
+      <p>A lint is a program that reads code and reports mistakes before you run it. TestThisPuppy uses established lint engines as the first, cheapest layer, and then checks the tests themselves. Everything in this panel runs inside your browser, on your device. Nothing is uploaded.</p>
+    </header>
+
+    <div class="lint-intro">
+      <article>
+        <h3>1. Lint the code</h3>
+        <p>JavaScript is checked by ESLint with its recommended rules. CSS is checked by CSSTree. In the desktop app, Java is checked by PMD and SpotBugs, CSS by Stylelint, and dependencies by OSV-Scanner. Issues are sorted by seriousness and written to a fix list.</p>
+      </article>
+      <article>
+        <h3>2. Test the tests</h3>
+        <p>The desktop app runs the project's own unit tests, reports each failure by name, and runs mutation testing with PIT. It plants small bugs in the code one at a time and counts how many the tests catch. A surviving bug is a gap in the tests.</p>
+      </article>
+      <article>
+        <h3>3. Test the running system</h3>
+        <p>Beyond static checks, TestThisPuppy tests HTTP endpoints, fills forms in a real browser, sends wrong and hostile input, races simultaneous requests and checks a real database, then restores it exactly.</p>
+      </article>
+    </div>
+
+    <div class="lite-shell">
+      <p><b>Public demos:</b> try the JavaScript lint below or <a href="https://kwbingham.com/work/testthispuppy-demo">watch the Java / Spring Boot example app run</a>. These are examples, not uploaded projects. Your project source and any installed toolchains stay in the local workbench.</p>
+      <div class="tabs" role="tablist" aria-label="What to test">
+        <button type="button" role="tab" id="tab-code" aria-controls="panel-code" aria-selected="false">Testing lint: code</button>
+        <button type="button" role="tab" id="tab-http" aria-controls="panel-http" aria-selected="true">HTTP checks</button>
+      </div>
+
+      <div class="panel" id="panel-code" role="tabpanel" aria-labelledby="tab-code" hidden>
+        <p>Paste JavaScript or CSS and check it for mistakes: code that does not parse, likely bugs, and things worth a second look.</p>
+        <div class="row" style="margin-top:0">
+          <label for="code-language" style="margin:0">Language</label>
+          <select id="code-language"><option value="js">JavaScript</option><option value="css">CSS</option></select>
+          <button type="button" class="plain" id="code-sample">Load the JavaScript demo</button>
+        </div>
+        <label for="code-text">Your code</label>
+        <textarea id="code-text" spellcheck="false" placeholder="Paste a function, a file or a stylesheet">function total(items) {
+  let sum = 0;
+  for (let i = 0; i < items.length; i--) {
+    sum += items[i].price;
+  }
+  if (sum = 0) {
+    return "nothing";
+  }
+  return totl;
+  console.log("done");
+}</textarea>
+        <div id="code-globals-row">
+          <label for="code-globals">Names that come from outside this code (optional, separated by commas), such as a library: <code>$, THREE</code></label>
+          <input type="text" id="code-globals" spellcheck="false">
+        </div>
+        <div class="row">
+          <button type="button" class="run" id="code-run">Check the code</button>
+          <button type="button" class="plain" id="code-copy" hidden>Copy the fix list</button>
+        </div>
+        <p class="summary" id="code-summary" role="status" aria-live="polite"></p>
+        <ul class="results" id="code-results"></ul>
+        <p class="fine">JavaScript is checked by ESLint with its recommended rules, the same rules the desktop app uses. CSS is checked by CSSTree. The fix list can be handed to a developer, or to an AI, to work through.</p>
+      </div>
+
+      <div class="panel" id="panel-http" role="tabpanel" aria-labelledby="tab-http">
+        <p>Send requests to a server and check what comes back: the status, and a piece of text you expect in the answer. One row is one check. The example checks this site's front page, its robots file, and a page that should not exist.</p>
+        <label for="http-base">Server address</label>
+        <input type="text" id="http-base" spellcheck="false" placeholder="https://example.com">
+        <label for="http-table">The checks (a header row, then one row per check)</label>
+        <textarea id="http-table" spellcheck="false" aria-describedby="http-format"></textarea>
+        <p class="fine" id="http-format">Columns, separated by <code>|</code>: <b>name</b>, <b>method</b> (GET, POST, PUT, DELETE ...), <b>path</b>, <b>body</b> (sent with POST and PUT), <b>expectedStatus</b> (such as 200), <b>expectedText</b> (optional: text the answer must contain).</p>
+        <div class="row">
+          <button type="button" class="run" id="http-run">Run the checks</button>
+          <button type="button" class="plain" id="http-sample">Load the example</button>
+        </div>
+        <p class="summary" id="http-summary" role="status" aria-live="polite"></p>
+        <ul class="results" id="http-results"></ul>
+        <p class="fine"><b>One limit of any web page:</b> a browser only lets a page read answers from servers that allow it. Your own server will, once it sends the header <code>Access-Control-Allow-Origin</code>. The <a href="#get">desktop app</a> has no such limit.</p>
+      </div>
+
+      <div class="lite-foot">
+        <span>No account, no uploads, no cookies. The page loads nothing from any other site.</span>
+        <span><a href="https://appl.butterflyfx.app/testthispuppy/">Open the full browser version on ButterflyFX Apps <span aria-hidden="true">↗</span></a></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="checks" aria-labelledby="checks-title">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow">The desktop app</p>
+      <h2 id="checks-title">What TestThisPuppy checks</h2>
+      <p>Point it at a snippet, a file, a project folder, a Git repository, a running website, or a desktop app scenario. The quick check works out what to do with no settings file. Every core check is ordinary software: same input and conditions, same verdict, with no AI call and not a single token.</p>
+    </header>
+
+    <div class="checks-grid">
+      <article class="check-card">
+        <span class="kicker">Layer 1: the code</span>
+        <h3>Lint and library scan</h3>
+        <ul>
+          <li><b>Syntax first:</b> files that cannot be read or parsed are reported before anything else.</li>
+          <li><b>Then the code itself:</b> structure, likely bugs, practices, security and style with PMD for Java, ESLint for JavaScript and Stylelint for CSS. SpotBugs adds a bytecode scan of compiled Java classes.</li>
+          <li><b>Libraries:</b> OSV-Scanner checks <code>pom.xml</code>, <code>package-lock.json</code>, <code>requirements.txt</code> and other dependency files for known vulnerabilities, rated by severity.</li>
+          <li><b>Inputs:</b> a snippet or piped code, one file, a project folder, or a Git address copied to a temporary folder and deleted afterwards.</li>
+          <li><b>Output:</b> <code>code-fixes.md</code>, a fix list with file, line, rule, the problem and why, ready for a developer or an AI to work through.</li>
+        </ul>
+        <div class="engines"><span>PMD</span><span>SpotBugs</span><span>ESLint</span><span>Stylelint</span><span>CSSTree</span><span>OSV-Scanner</span></div>
+      </article>
+
+      <article class="check-card">
+        <span class="kicker">Layer 2: the tests</span>
+        <h3>Run the tests, then test the tests</h3>
+        <ul>
+          <li><b>The project's own unit tests:</b> Maven Surefire reports each test by name; npm projects run their test script. Every failure gets its own line with its message.</li>
+          <li><b>Mutation testing with PIT:</b> plants small bugs in the application code one at a time, flips a comparison, drops a call, changes a return value, then reruns the tests and counts how many bugs the tests catch.</li>
+          <li><b>The gap report:</b> a bug that survives is a place where the code could break that way and every test would still pass. The minimum mutation score defaults to 80 percent.</li>
+        </ul>
+        <div class="engines"><span>JUnit / Surefire</span><span>npm test</span><span>PIT mutation</span></div>
+      </article>
+
+      <article class="check-card">
+        <span class="kicker">Layer 3: the running system</span>
+        <h3>Real app, real test database, verified cleanup</h3>
+        <ul>
+          <li><b>No mocks:</b> the internal database is a real throwaway PostgreSQL: real schema, real tables, real rows, no stubbed data layer. The run seeds it, tests it, restores it to its exact starting snapshot and deletes it at the end.</li>
+          <li><b>Connection:</b> resolves the database host, opens its port, logs in and answers <code>SELECT 1</code>, and traces the network route as information.</li>
+          <li><b>Database guard:</b> refuses a database that is not on the approved list, and anything named like production.</li>
+          <li><b>HTTP table:</b> each request checks the status code and expected text.</li>
+          <li><b>Happy path:</b> every form filled with believable Latin dummy data saves.</li>
+          <li><b>Wrong input:</b> the test checks that the server, not just the browser, rejects invalid data without saving it or crashing.</li>
+          <li><b>SQL injection:</b> checks configured input handling and verifies database integrity on a throwaway test database only.</li>
+          <li><b>Reflected XSS:</b> harmless marked HTML sent to listed query parameters and API paths must come back escaped or not at all, never running as script.</li>
+          <li><b>Error pages:</b> error responses are checked for leaked stack traces from Java, Spring, Python and Node.js.</li>
+          <li><b>Race conditions:</b> many requests released at the same instant all succeed, and exactly that many rows appear.</li>
+          <li><b>Workflows:</b> multi-step macros written by hand or recorded by clicking through the app, repeated with fresh data.</li>
+          <li><b>Exact cleanup:</b> added rows deleted children first, changed rows restored, removed rows put back parents first, sequences reset, then a second snapshot must match the first.</li>
+          <li><b>Log analysis:</b> stack traces reduced to root causes with secrets hidden.</li>
+        </ul>
+        <div class="engines"><span>Selenium WebDriver</span><span>PostgreSQL</span><span>Testcontainers</span><span>Docker</span></div>
+      </article>
+
+      <article class="check-card">
+        <span class="kicker">Also</span>
+        <h3>Websites, desktop apps and delivery</h3>
+        <ul>
+          <li><b>Site check:</b> loads a site in a real browser and reports console errors, broken same-site links, stylesheets that fail, CSS mistakes, error pages that show a stack trace, and missing security headers. Read-only: no forms are submitted.</li>
+          <li><b>Site to test plan:</b> maps a site and writes a plan with HTTP cases, page tests, workflow macros and XSS probes aimed at a copy of the site. A live-site guard refuses to run against the original.</li>
+          <li><b>Desktop check:</b> launches a Windows app from a reviewed scenario and uses UI Automation to click, type and verify windows, text and process state. Requires <code>--trust</code> and an interactive desktop.</li>
+          <li><b>Ways to run it:</b> command line with <code>check.cmd</code>; local web page with <code>web.cmd</code>, protected by a secret token and an optional phone PIN; a hosted dashboard with a local runner where jobs, logs and reports are encrypted with AES-GCM and the code never leaves your machine.</li>
+          <li><b>Optional AI explainer:</b> off by default. If switched on with your own key, Claude explains a failure from redacted evidence and is charged by the token only then.</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="first" id="test-first">
+      <header class="section-head">
+        <p class="eyebrow">Test-first, in natural language</p>
+        <h3>Write the test first, in a plain table</h3>
+        <p>Test-first programming works without an AI coding assistant. Describe the expected request or workflow as a plain table row before the feature exists, run the check and watch it fail (red), build until it passes (green), then keep the row as the regression test. The table is ordinary natural-language programming that deterministic software executes. No model writes the test, and no model decides the verdict.</p>
+      </header>
+      <pre><code>name              | method | path                | body | expectedStatus | expectedText
+create a customer | POST   | /api/customers      | ...  | 201            | {customer.name}
+read it back      | GET    | /api/customers/{id} |      | 200            | {customer.name}</code></pre>
+      <ul>
+        <li><b>Real database, no mocks:</b> internal mode starts a throwaway PostgreSQL in Docker, creates the real schema, tables and rows, and runs the checks against them. Mocked database tests mostly prove the mock; this exercises the real constraints and queries.</li>
+        <li><b>Reports are data:</b> each result is kept as its own report row (per test or step, not collapsed to one number), and the run verifies restoration of supported database state or deletes the disposable container. It does not undo side effects outside that test database.</li>
+        <li><b>Built on established tools:</b> see the <a href="#testing-stack">testing stack and upstream documentation</a> for what runs each check.</li>
+      </ul>
+    </div>
+
+    <div class="types" id="types">
+      <header class="types-head">
+        <p class="eyebrow">Test and feature inventory</p>
+        <h3>Every check, and where it runs</h3>
+        <p>Quick checks, full application runs, Windows desktop scenarios and browser Lite do different jobs. This list identifies the mode for each check and separates checks from planning and diagnostics.</p>
+      </header>
+      <div class="checks-grid">
+        <section class="check-card">
+          <h4>Source and dependencies</h4>
+          <dl class="inventory-list">
+            <dt>Syntax and parsing</dt><dd>Reports source that the selected parser cannot read before running lint rules. <span class="inventory-mode">Quick / code-only; Lite for JavaScript and CSS</span></dd>
+            <dt>Java source rules</dt><dd>PMD flags rule violations and likely bugs without running the application. <span class="inventory-mode">Quick / code-only</span></dd>
+            <dt>Java bytecode</dt><dd>SpotBugs checks compiled classes; a source snippet alone is not enough. <span class="inventory-mode">Compiled Java projects</span></dd>
+            <dt>JavaScript lint</dt><dd>ESLint checks recommended rules and configurable globals. PMD for JavaScript is an explicit local option, not the default. <span class="inventory-mode">Quick / code-only; Lite uses ESLint</span></dd>
+            <dt>CSS lint and validation</dt><dd>Stylelint checks project CSS; the Lite demo uses the CSSTree validator for CSS snippets. <span class="inventory-mode">Quick / code-only; Lite uses CSSTree</span></dd>
+            <dt>Known dependency advisories</dt><dd>OSV-Scanner matches supported manifests and lockfiles against published advisories. This is not a search for unknown vulnerabilities. <span class="inventory-mode">Local checks; requires Docker and network access</span></dd>
+          </dl>
+        </section>
+        <section class="check-card">
+          <h4>Project tests and test quality</h4>
+          <dl class="inventory-list">
+            <dt>Maven tests</dt><dd>Runs the project's suite and reads Surefire results. JUnit Jupiter is used for TestThisPuppy's own Java tests. <span class="inventory-mode">Trusted Maven projects</span></dd>
+            <dt>npm tests</dt><dd>Runs the project's own test script and reports its result. The project chooses its test framework. <span class="inventory-mode">Trusted npm projects with a test script</span></dd>
+            <dt>Mutation testing</dt><dd>PIT changes Java bytecode and reruns tests to see which changes the assertions catch. <span class="inventory-mode">Compatible Maven projects with PIT configured</span></dd>
+          </dl>
+        </section>
+        <section class="check-card">
+          <h4>API, browser and workflows</h4>
+          <dl class="inventory-list">
+            <dt>HTTP response assertions</dt><dd>Checks the expected status and response text for each request in a test table. <span class="inventory-mode">Full run; Lite for endpoints that allow browser access via CORS</span></dd>
+            <dt>Page and form success</dt><dd>Selenium drives actual browser controls with synthetic values and checks for expected page text after submission. <span class="inventory-mode">Full run on a test application</span></dd>
+            <dt>Invalid-input handling</dt><dd>Checks that the test server rejects configured invalid form data without saving it or returning a server error. <span class="inventory-mode">Full run on a test application</span></dd>
+            <dt>End-to-end workflows</dt><dd>Replays written or recorded browser sequences. Supports repeat runs, fresh test values and optional database row expectations. <span class="inventory-mode">Full run with workflow macros</span></dd>
+            <dt>Concurrent requests</dt><dd>Runs a configured batch together and checks both successful responses and the expected row-count change. <span class="inventory-mode">Full run with concurrency checks enabled</span></dd>
+          </dl>
+        </section>
+        <section class="check-card">
+          <h4>PostgreSQL and test isolation</h4>
+          <dl class="inventory-list">
+            <dt>Database connection</dt><dd>Checks name resolution, TCP connectivity, login and a simple query. Route tracing is diagnostic information. <span class="inventory-mode">Full run</span></dd>
+            <dt>Target guard</dt><dd>Checks that an external database is explicitly approved before running checks that can write data. <span class="inventory-mode">Full run, external test database</span></dd>
+            <dt>Schema setup and test data</dt><dd>Applies a supplied schema in disposable mode and seeds test rows in foreign-key order. <span class="inventory-mode">Full run; schema creation in disposable mode</span></dd>
+            <dt>Restore and verification</dt><dd>Restores supported rows and sequences transactionally, compares a second snapshot, and removes the disposable database container when applicable. <span class="inventory-mode">Full run; supported PostgreSQL schema and primary keys required</span></dd>
+          </dl>
+        </section>
+        <section class="check-card">
+          <h4>Website health and defensive checks</h4>
+          <dl class="inventory-list">
+            <dt>Website reachability and browser load</dt><dd>Reports HTTP response and timing, browser load and JavaScript console errors. <span class="inventory-mode">Quick website check</span></dd>
+            <dt>Same-site links and stylesheets</dt><dd>Checks sampled links and stylesheet loading; flags issues in the site's own CSS when Stylelint is available. <span class="inventory-mode">Quick website check</span></dd>
+            <dt>Error-page disclosure and header advice</dt><dd>Flags exposed stack traces and lists missing recommended headers as advice, not as a security certification. <span class="inventory-mode">Quick website check / configured full run</span></dd>
+            <dt>Input-safety regression checks</dt><dd>Checks defined input-handling expectations in authorized test environments. Database injection regression checks are restricted to the disposable PostgreSQL mode. <span class="inventory-mode">Configured test targets; not a penetration test</span></dd>
+            <dt>Site inventory and test planning</dt><dd>Maps pages and forms without submitting them; generates a plan for a separate test copy. The plan is not proof that any scenario passed. <span class="inventory-mode">Quick planning mode</span></dd>
+          </dl>
+        </section>
+        <section class="check-card">
+          <h4>Windows desktop behavior</h4>
+          <dl class="inventory-list">
+            <dt>Native app scenarios</dt><dd>Finds controls through Microsoft UI Automation and checks windows, text, controls and process state. Can exercise clicks, typing, keyboard actions and other interactions. <span class="inventory-mode">Windows desktop scenario; reviewed app and explicit trust required</span></dd>
+            <dt>Isolated app data</dt><dd>Uses a separate app-data folder by default and supports retaining it after a failure for diagnosis. It does not test pixels, audio or external hardware. <span class="inventory-mode">Windows desktop scenario</span></dd>
+          </dl>
+        </section>
+        <section class="check-card">
+          <h4>Reports and diagnostics</h4>
+          <dl class="inventory-list">
+            <dt>Per-check evidence</dt><dd>Writes HTML and JSON results with names, timing, outcomes and details. Local code and website checks can produce focused fix lists. <span class="inventory-mode">Local runs</span></dd>
+            <dt>Log analysis</dt><dd>Groups distinct root causes from the app log and redacts secrets in diagnostic output. <span class="inventory-mode">Full run when an app log is supplied</span></dd>
+            <dt>Optional AI explanation</dt><dd>Claude can explain a failure from redacted evidence using your own API key. It is off by default and cannot determine pass or fail. <span class="inventory-mode">Optional full-run diagnostic; not a test</span></dd>
+          </dl>
+        </section>
+      </div>
+    </div>
+
+    <div class="modes">
+      <div class="mode"><h4>Internal database mode</h4><p>Creates a brand-new PostgreSQL in Docker for the run, runs the checks against real tables and rows with no mocks, then deletes it at the end. SQL injection tests run only here.</p></div>
+      <div class="mode"><h4>External database mode</h4><p>Connects to an existing test database on an approved list, snapshots it first and restores it to that exact snapshot afterwards.</p></div>
+      <div class="mode"><h4>Quick check</h4><p><code>check.cmd &lt;target&gt;</code> for a snippet, project folder, Git URL, site or desktop scenario. No settings file needed.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="testing-stack" aria-labelledby="testing-stack-title">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow">Third-party tools and project sources</p>
+      <h2 id="testing-stack-title">Established testing tools, one workflow</h2>
+      <p>TestThisPuppy does not reinvent the linter, browser driver, database or mutation engine. It brings established tools together and adds the test tables, workflow replay, test data, cleanup, reporting and local runner. Some dependencies are bundled in Lite; others are installed or called by the local runner for the checks that need them.</p>
+    </header>
+    <div class="checks-grid">
+      <article class="check-card">
+        <h3>Source analysis</h3>
+        <ul class="attribution-list">
+          <li><a href="https://pmd.github.io/">PMD</a> Java source rules and optional JavaScript analysis.</li>
+          <li><a href="https://spotbugs.github.io/">SpotBugs</a> Compiled Java bytecode analysis.</li>
+          <li><a href="https://eslint.org/docs/latest/">ESLint</a> JavaScript parsing and lint rules (local and Lite).</li>
+          <li><a href="https://stylelint.io/">Stylelint</a> Local project and website CSS lint.</li>
+          <li><a href="https://github.com/csstree/csstree">CSSTree</a> CSS validation in browser Lite.</li>
+          <li><a href="https://google.github.io/osv-scanner/">OSV-Scanner</a> Published dependency advisories.</li>
+        </ul>
+      </article>
+      <article class="check-card">
+        <h3>Test execution and browser automation</h3>
+        <ul class="attribution-list">
+          <li><a href="https://junit.org/">JUnit Jupiter</a> Framework used by TestThisPuppy's Java tests.</li>
+          <li><a href="https://maven.apache.org/surefire/maven-surefire-plugin/">Maven Surefire</a> Runs Maven tests and provides results.</li>
+          <li><a href="https://docs.npmjs.com/cli/v11/commands/npm-test/">npm test</a> Runs the target JavaScript project's own test script.</li>
+          <li><a href="https://pitest.org/">PIT</a> Java mutation testing, with the PIT JUnit 5 plugin for Jupiter tests.</li>
+          <li><a href="https://www.selenium.dev/documentation/webdriver/">Selenium WebDriver</a> Drives real browser interactions.</li>
+          <li><a href="https://developer.chrome.com/docs/chromedriver">ChromeDriver</a> Drives Chrome for the Selenium checks.</li>
+          <li><a href="https://learn.microsoft.com/en-us/dotnet/framework/ui-automation/ui-automation-overview">Microsoft UI Automation</a> Supports the .NET Windows desktop runner.</li>
+        </ul>
+      </article>
+      <article class="check-card">
+        <h3>Real services and supporting libraries</h3>
+        <ul class="attribution-list">
+          <li><a href="https://java.testcontainers.org/">Testcontainers for Java</a> Starts and stops disposable test databases.</li>
+          <li><a href="https://www.postgresql.org/docs/">PostgreSQL</a> Real database engine in disposable and approved external runs.</li>
+          <li><a href="https://jdbc.postgresql.org/">pgJDBC</a> Connects the Java runner to PostgreSQL.</li>
+          <li><a href="https://docs.docker.com/learn/content/what-is-a-container/">Docker</a> Runs the disposable PostgreSQL and OSV-Scanner containers.</li>
+          <li><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.net.http/java/net/http/HttpClient.html">Java 21 HTTP Client</a> Sends local runner HTTP requests.</li>
+          <li><a href="https://github.com/FasterXML/jackson">Jackson</a> Reads scanner JSON and other structured data.</li>
+          <li><a href="https://www.slf4j.org/">SLF4J</a> Supporting runtime logging interface.</li>
+        </ul>
+      </article>
+      <article class="check-card">
+        <h3>Demo and optional explanation</h3>
+        <ul class="attribution-list">
+          <li><a href="https://spring.io/projects/spring-boot/">Spring Boot</a> Runs the example application, not a requirement for the app being tested.</li>
+          <li><a href="https://github.com/anthropics/anthropic-sdk-java">Anthropic Java SDK</a> Optional Claude explanation only; never grades a check.</li>
+        </ul>
+      </article>
+    </div>
+    <p class="stack-sources"><b>Verify it in the source:</b> <a href="https://github.com/kenbin64/testthispuppy/blob/HEAD/puppy/pom.xml">Java dependency manifest</a> &middot; <a href="https://github.com/kenbin64/testthispuppy/blob/HEAD/pom.xml">Build and PIT configuration</a> &middot; <a href="https://github.com/kenbin64/testthispuppy/blob/HEAD/docs/GUIDE.md">Test configuration guide</a> &middot; <a href="https://github.com/kenbin64/testthispuppy/tree/HEAD/puppy/src/test">TestThisPuppy's own tests</a>.</p>
+    <p class="stack-sources">The linked projects are independently maintained. Their inclusion is attribution, not endorsement. Test verdicts come from software and explicit expectations, not from an AI.</p>
+  </div>
+</section>
+
+<section class="band alt" id="tools" aria-labelledby="tools-title">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow">Testing and verification tools by Ken Bingham</p>
+      <h2 id="tools-title">Other testing tools</h2>
+      <p>TestThisPuppy is one of a family. Each one answers a different question about software or an AI's output with deterministic rules instead of another model's opinion.</p>
+    </header>
+
+    <div class="tools-grid">
+      <article class="tool feature">
+        <div>
+          <span class="kicker">Python · gates AI-assisted development</span>
+          <h3>Three Pillars verification gate</h3>
+          <p>A gate for software built with AI. The human directs, the AI writes, and deterministic software proves it. The config is the law and is checked first; then the gate runs the tests, tests the tests with mutation, checks the code for style, direction, bloat, modularity and security, scans libraries for known CVEs and emits a color-coded report. Nothing ships until every check is green and the human signs the certificate.</p>
+          <ul>
+            <li><b>One engine, many languages:</b> Python natively; Java, JavaScript and CSS lanes run through TestThisPuppy.</li>
+            <li><b>Deterministic:</b> same verdict and certificate fingerprint on every rerun.</li>
+            <li><b>No AI review of AI code:</b> the verifying step spends zero tokens.</li>
+          </ul>
+          <div class="links">
+            <a href="https://kwbingham.com/work/three-pillars">Case study and video <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/kenbin64/three-pillars-gate" rel="noopener">Source on GitHub <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/kenbin64/three-pillars-gate/blob/main/USER-GUIDE.md" rel="noopener">User guide <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="measure">
+          <span class="tag measured">[Measured]</span>
+          <span class="big">41/41</span>
+          <p>planted bugs caught on a real Java project in about fourteen seconds, for zero AI tokens. One AI-review pass spent about 1,500 tokens and still could not prove the tests caught the bugs.</p>
+        </div>
+      </article>
+
+      <article class="tool">
+        <span class="kicker">Python · checks what an AI produces</span>
+        <h3>Relation Gate</h3>
+        <p>The sibling of TestThisPuppy. TestThisPuppy says do not read the code, test it; Relation Gate says do not trust the answer, gate it. It is a small language for checking AI output with rules a person can read: every line is a relation, logic is arithmetic over 0 and 1, every rule carries its label and source, and the edges are values (division by zero refuses, an ambiguous answer forks for a person to decide).</p>
+        <ul>
+          <li><b>In place of "model checks model":</b> on a local 3B model it cut wrong answers from 68 percent to 4 percent at about a quarter of the tokens in the case study.</li>
+          <li><b>Browser demo:</b> runs the same gate in the page with nothing sent anywhere.</li>
+        </ul>
+        <div class="links">
+          <a href="https://kwbingham.com/work/relation-gate">Case study <span aria-hidden="true">↗</span></a>
+          <a href="https://kwbingham.com/work/relation-gate-demo.html">Try the demo <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/kenbin64/relation-gate" rel="noopener">Source on GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="tool">
+        <span class="kicker">Node.js · exact math verifier for agents</span>
+        <h3>Equation Agent</h3>
+        <p>A deterministic companion tool an AI instance can call to analyze and check two equations over the real unit cube: z = xy and z = xy squared. The AI translates a request into a JSON task, the tool computes exactly, and anything outside its catalog stays explicitly unsupported. It returns states including EXACT, VERIFIED, REJECTED, AMBIGUOUS, UNDERDETERMINED, IMPOSSIBLE and UNSUPPORTED.</p>
+        <ul>
+          <li><b>Exact inputs:</b> numbers are strings such as "1/2" or "-3", read as exact rationals, never silently approximated.</li>
+          <li><b>Stated scope:</b> it proves only what those result states say and does not parse natural-language requests.</li>
+          <li><b>Tests:</b> <code>npm test</code> covers extrema, loci, inversion, ambiguous and impossible cases, candidate verification, domain rejection and unsupported inputs.</li>
+        </ul>
+        <div class="links">
+          <span style="color:var(--muted);font-weight:400">Local companion prototype, not a hosted app.</span>
+        </div>
+      </article>
+
+      <article class="tool" style="grid-column:1/-1">
+        <span class="kicker">In your browser and on the command line</span>
+        <h3>TestThisPuppy Lite and the desktop runner</h3>
+        <p>Lite is the part of TestThisPuppy that fits in a web page: HTTP checks and code snippets, run entirely in the browser with nothing uploaded. It lives on this site above and on ButterflyFX Apps. The desktop app adds Java and CSS project lint, whole folders and repositories, unit tests, mutation testing, real-browser site checks, real-database app tests, and the Windows desktop runner. A hosted dashboard can sit in front of a local runner so a team can queue checks while the code and database connections stay on the runner machine.</p>
+        <div class="links">
+          <a href="#lint">Run the testing lint here <span aria-hidden="true">↑</span></a>
+          <a href="https://appl.butterflyfx.app/testthispuppy/">Open TestThisPuppy Lite on ButterflyFX Apps <span aria-hidden="true">↗</span></a>
+          <a href="https://kwbingham.com/work/testthispuppy">TestThisPuppy case study <span aria-hidden="true">↗</span></a>
+          <a href="https://kwbingham.com/work/testthispuppy-demo">Watch the recorded test run <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+    </div>
+
+    <p class="more-links">More verification and reliability work on the portfolio:
+      <a href="https://kwbingham.com/work/mcp-gateway">MCP Gateway, an audited tool server <span aria-hidden="true">↗</span></a>
+      <a href="https://kwbingham.com/work/citeline">Citeline, retrieval evaluation with citations <span aria-hidden="true">↗</span></a>
+      <a href="https://kwbingham.com/portfolio">All projects <span aria-hidden="true">↗</span></a>
+    </p>
+  </div>
+</section>
+
+<section class="band proof-band" id="proof" aria-labelledby="proof-title">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow">What was measured</p>
+      <h2 id="proof-title">The proof, with the limits beside it</h2>
+      <p>Numbers below come from Ken's recorded runs, the repository's published benchmark and the Three Pillars case study. Claims are labeled by support.</p>
+    </header>
+    <div class="proof-grid">
+      <ul class="proof-list">
+        <li><span class="tag measured">[Measured]</span> <b>Four real bugs on the first run.</b> Against the demo app, the wrong-input checks found that the server saved a customer with an empty name, saved "not-an-email" as an email, crashed on an order for a customer that does not exist, and saved an order with an empty product. All four were hidden by the browser's own checks. They are fixed, and four regression tests pin them; those tests were run against the original code, where they failed, to prove they catch the bugs.</li>
+        <li><span class="tag measured">[Measured]</span> <b>143 of 143 checks passed</b> in one internal-mode run with each workflow repeated 50 times, including 25 requests fired at once (exactly 25 rows appeared) and 15 SQL injection attacks (every table intact). The database matched its starting snapshot exactly, including id sequences.</li>
+        <li><span class="tag measured">[Measured]</span> <b>18 of 21 planted defects found with a written spec; 15 of 21 automatically (v2).</b> In the repository's bug-zoo benchmark, 21 defects were planted in a small Spring Boot app: behaviour, code, weak tests and one vulnerable library. Every other tool together found 12 of 21. The v2 fixes were designed from the first pass's misses, so the score shows that those fixes work, not how the tool does on code it has not seen. <a href="https://github.com/kenbin64/testthispuppy/blob/main/benchmark/RESULTS.md" rel="noopener">Method and results <span aria-hidden="true">↗</span></a></li>
+        <li><span class="tag measured">[Measured]</span> <b>TestThisPuppy tests itself.</b> On December 20, 2026, the unchanged deterministic rerun recorded 209 native tests passing and 211 counted pass rows, zero failures and zero skips. Five static-analysis review groups remain; the overall result is incomplete, not a blanket all-green. The Windows process/log cleanup failure was corrected and retested. <a href="https://github.com/kenbin64/testthispuppy/blob/main/docs/VERIFICATION-2026-12-20.md">Verification record</a>.</li>
+        <li><span class="tag measured">[Measured]</span> <b>The Three Pillars gate caught 41 of 41 planted bugs</b> on a real Java project in about fourteen seconds for zero AI tokens, where one AI-review pass spent about 1,500 tokens.</li>
+        <li><span class="tag framing">[Framing]</span> The Human → AI → Software loop and the z = xy language are a way to organize the work, not a claim about physics, a claim that the tools make anyone smarter, or a performance promise. The evidence is the deterministic test results.</li>
+      </ul>
+      <aside class="limits" aria-labelledby="limits-title">
+        <h3 id="limits-title">What it does not claim <span class="tag limit">[Limits]</span></h3>
+        <ul>
+          <li><b>Software checks what it is told to check.</b> A missing requirement can pass green. The hard thinking moves to writing a clear specification.</li>
+          <li><b>Passing tests and a high mutation score</b> mean the tests are strong and the code passes them, not that the specification is right.</li>
+          <li><b>Not everything is deterministically checkable.</b> Real-world performance, novel security and whether a product is good need human judgment.</li>
+          <li><b>The browser Lite version is a subset.</b> It checks code snippets and HTTP responses that the browser is allowed to read. It cannot run Java, whole projects, databases or CORS-blocked servers; the desktop app can.</li>
+          <li><b>Desktop checks that launch apps or run tests</b> need an explicit trust flag, because they execute code on your machine.</li>
+          <li><b>Optional AI explanations</b> are off by default and spend tokens only when you switch them on with your own key. Every core check runs with no AI call.</li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="get" aria-labelledby="get-title">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow">Get the whole thing</p>
+      <h2 id="get-title">The desktop app: free to use, source on GitHub</h2>
+      <p>I built TestThisPuppy as a portfolio project to show how I design, build, and verify software with AI assistance. I make it available for free. The local tools do not require an AI account or upload your code for testing.</p>
+    </header>
+    <div class="get-grid">
+      <div>
+        <ol class="steps">
+          <li><b>You need Java 21, Maven, Docker and Chrome.</b> Docker is used for throwaway PostgreSQL databases; Chrome runs the real-browser checks.</li>
+          <li><b>Download it:</b> on the GitHub page choose <b>Code</b> then <b>Download ZIP</b>, or run <code>git clone https://github.com/kenbin64/testthispuppy.git</code>.</li>
+          <li><b>Build it once:</b> run <code>mvn -q install</code> in its folder.</li>
+          <li><b>Run it:</b> <code>web.cmd</code> on Windows or <code>./web.sh</code> on Mac and Linux opens a local page. Paste code, or pick a folder, a Git address or a website, and press <b>Run the check</b>.</li>
+        </ol>
+        <p class="lede-2" style="margin-bottom:10px">Or use the quick check from a terminal, with no settings file:</p>
+        <ul class="cmd-list">
+          <li>type Snippet.java | check.cmd -</li>
+          <li>check.cmd https://example.com</li>
+          <li>check.cmd C:\code\my-app --level quick</li>
+          <li>check.cmd desktop scenario.json --trust</li>
+        </ul>
+        <div class="get-links">
+          <a class="btn primary" href="https://github.com/kenbin64/testthispuppy" rel="noopener">Get TestThisPuppy on GitHub <span aria-hidden="true">↗</span></a>
+          <a class="btn ghost" href="https://github.com/kenbin64/testthispuppy/blob/main/docs/GUIDE.md" rel="noopener">User guide <span aria-hidden="true">↗</span></a>
+          <a class="btn ghost" href="https://kwbingham.com/work/testthispuppy">Case study <span aria-hidden="true">↗</span></a>
+          <a class="btn ghost" href="https://kwbingham.com/work/testthispuppy-demo">Recorded run <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="also"><b>New in the local toolkit:</b> <a href="https://github.com/kenbin64/testthispuppy/blob/main/docs/LOCAL-LINT.md">Version-aware snippet lint</a>, <a href="https://github.com/kenbin64/testthispuppy/blob/main/docs/MODULES.md">project checks for Java, C#, Python, Node.js and TypeScript</a>, and <a href="https://github.com/kenbin64/testthispuppy/blob/main/docs/WORKBENCH.md">test-first workflows and isolated Docker API checks</a>. The website demos are separate. Your source and language runtimes stay on your computer.</div>
+        <div class="also"><b>Prefer the browser?</b> The <a href="#lint">testing lint above</a> and the full <a href="https://appl.butterflyfx.app/testthispuppy/">TestThisPuppy Lite on ButterflyFX Apps</a> run entirely in your browser with nothing uploaded. The desktop app adds Java, projects, unit tests, mutation testing, real-browser site checks and real-database app checks.</div>
+      </div>
+      <figure class="video-card" id="promo">
+        <iframe class="promo-player" src="https://www.youtube-nocookie.com/embed/vsSViQ1_V9w" title="TestThisPuppy: deterministic testing for AI-generated code" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <figcaption><b>Watch the six-minute TestThisPuppy demo.</b> Human directs, AI assists, software verifies. See actual failing and passing tests, headless reports, reviewed repairs and reruns. <a href="https://www.youtube.com/watch?v=vsSViQ1_V9w" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="brand">TestThisPuppy</div>
+        <p>Don't read the code. Test the code. A testing-centric project by Kenneth W. Bingham: deterministic software checks for code people and AI write.</p>
+        <p>Personal portfolio and skills demonstration, not a commercial product. No ads, no sign-in, no cookies on this page.</p>
+      </div>
+      <nav class="footer-links" aria-label="Ken Bingham's sites">
+        <a href="https://kwbingham.com/">kwbingham.com, portfolio</a>
+        <a href="https://kwbingham.com/portfolio">All projects</a>
+        <a href="https://kwbingham.com/apps">Apps</a>
+        <a href="https://kwbingham.com/contact">Contact</a>
+        <a href="https://appl.butterflyfx.app/testthispuppy/">TestThisPuppy Lite</a>
+        <a href="https://github.com/kenbin64/testthispuppy" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+    <p class="footer-note">Labels used on this page: [Measured] from Ken Bingham's recorded runs and repository documentation, [Established] for accepted facts, [Observation] for engineering experience, [Framing] for an organizing lens, [Limits] for what the tools do not claim. kwbingham.com is the main one-stop directory for all of Ken's work.</p>
+  </div>
+</footer>
+
+<script src="/testthispuppy/vendor/lite-data.js"></script>
+<script src="/testthispuppy/vendor/eslint-linter.min.js"></script>
+<script src="/testthispuppy/vendor/csstree-validator.js"></script>
+<script src="/testthispuppy/lite.js"></script>
+<script>
+  // Show the testing lint at work on load: open the code tab and check the prefilled example.
+  (function () {
+    var tab = document.getElementById('tab-code');
+    var run = document.getElementById('code-run');
+    if (tab && run) { tab.click(); run.click(); }
+  })();
+</script>
+</body>
+</html>
