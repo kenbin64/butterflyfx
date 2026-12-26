@@ -10,7 +10,7 @@
       "id": "evaluation-role",
       "title": "AI Engineer, Evaluation and Reliability",
       "employer": "Handshake AI · Contract",
-      "dates": "May 2026 (contract assignments; inactive)",
+      "dates": "Started May 2026; assignments completed (inactive)",
       "accomplishments": [
         "Built Docker-based AI training harnesses and evaluated agent behavior with repeatable test runs.",
         "Built offline evaluation and deterministic pre-submission checks to catch issues before review."
@@ -145,7 +145,7 @@
       "id": "testing",
       "name": "TestThisPuppy",
       "url": "https://testthispuppy.com",
-      "description": "Built deterministic Selenium, API, unit and regression test automation for human-written and AI-generated code, with disposable test databases. Built and verified a VS Code extension; native debugger fixtures passed, and mock issue-tracker workflows support human-approved changes."
+      "description": "Built deterministic Selenium, API, unit and regression test automation for human-written and AI-generated code, with disposable test databases. Published an MIT-licensed VS Code companion (v0.1.0) on the VS Code Marketplace; native debugger fixtures and mock issue workflows were verified with human approvals."
     },
     {
       "id": "retrieval",
